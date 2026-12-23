@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <FBX_Warhead_HeavyHE.label>heavy HE warhead</FBX_Warhead_HeavyHE.label>
+  <FBX_Warhead_HeavyHE.description>High-explosive blast-fragmentation warhead. Effective against exposed personnel, light fortifications and grouped targets.</FBX_Warhead_HeavyHE.description>
+
+  <FBX_Warhead_EMP.label>heavy EMP warhead</FBX_Warhead_EMP.label>
+  <FBX_Warhead_EMP.description>Electromagnetic pulse warhead. Disables electronic systems and mechanized units within its radius.</FBX_Warhead_EMP.description>
+
+  <FBX_Warhead_Thermobaric_Light.label>light thermobaric warhead</FBX_Warhead_Thermobaric_Light.label>
+  <FBX_Warhead_Thermobaric_Light.description>Thermobaric warhead. A secondary detonation creates a high-temperature overpressure cloud, effective against targets in cover, caves and buildings.</FBX_Warhead_Thermobaric_Light.description>
+
+  <FBX_Warhead_Thermobaric_Heavy.label>heavy thermobaric warhead</FBX_Warhead_Thermobaric_Heavy.label>
+  <FBX_Warhead_Thermobaric_Heavy.description>Heavy thermobaric warhead. Large fuel-air charge with wide coverage and sustained incendiary effects.</FBX_Warhead_Thermobaric_Heavy.description>
+
+  <FBX_Warhead_BunkerBuster_Heavy.label>heavy bunker-buster warhead</FBX_Warhead_BunkerBuster_Heavy.label>
+  <FBX_Warhead_BunkerBuster_Heavy.description>Penetrating warhead. A dense penetrator punches through thick rock roofs and hardened fortifications before detonating.</FBX_Warhead_BunkerBuster_Heavy.description>
+
+  <FBX_Warhead_Nuclear_Tactical.label>tactical nuclear warhead</FBX_Warhead_Nuclear_Tactical.label>
+  <FBX_Warhead_Nuclear_Tactical.description>Low-yield tactical nuclear warhead. Destroys fortifications and personnel within its kill radius and leaves nuclear fallout and an electromagnetic pulse.</FBX_Warhead_Nuclear_Tactical.description>
+
+  <FBX_Warhead_Nuclear_FullMap.label>strategic nuclear warhead</FBX_Warhead_Nuclear_FullMap.label>
+  <FBX_Warhead_Nuclear_FullMap.description>Strategic nuclear warhead. A high-yield detonation sends a shockwave across the entire map and triggers fallout, nuclear winter and an electromagnetic pulse.</FBX_Warhead_Nuclear_FullMap.description>
+
+  <FBX_Warhead_WhitePhosphorus.label>white phosphorus warhead</FBX_Warhead_WhitePhosphorus.label>
+  <FBX_Warhead_WhitePhosphorus.description>White phosphorus incendiary warhead. Scatters burning submunitions that cling to tissue and combustible material; the smoke is toxic when inhaled.</FBX_Warhead_WhitePhosphorus.description>
+
+  <FBX_Warhead_ChemGas.label>chemical warhead</FBX_Warhead_ChemGas.label>
+  <FBX_Warhead_ChemGas.description>Chemical warhead. Releases a cloud of military-grade highly toxic gas.</FBX_Warhead_ChemGas.description>
+
+  <FBX_Warhead_BioVirus.label>biological warhead</FBX_Warhead_BioVirus.label>
+  <FBX_Warhead_BioVirus.description>Biological warhead. Disperses an anthrax spore aerosol. After a silent incubation period, infection causes progressive multi-organ damage and usually death from organ failure in late-stage infection; contaminated material can spread anthrax by contact.</FBX_Warhead_BioVirus.description>
+
+</LanguageData>

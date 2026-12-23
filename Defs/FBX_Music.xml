@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Missile strike event tracks. playOnMap=false keeps them out of the normal colony music pool; FBXMusic.ForcePlaySong triggers them on incoming missile events. -->
+  <SongDef>
+    <defName>FBX_Song_DigitalWarfare</defName>
+    <clipPath>Music/Digital Warfare</clipPath>
+    <volume>0.85</volume>
+    <playOnMap>false</playOnMap>
+    <commonality>0</commonality>
+  </SongDef>
+
+  <SongDef>
+    <defName>FBX_Song_ForHonorAndCountry</defName>
+    <clipPath>Music/For-Honor-And-Country</clipPath>
+    <volume>0.85</volume>
+    <playOnMap>false</playOnMap>
+    <commonality>0</commonality>
+  </SongDef>
+
+  <SongDef>
+    <defName>FBX_Song_DepictionOfFear</defName>
+    <clipPath>Music/Depiction Of Fear</clipPath>
+    <volume>0.85</volume>
+    <playOnMap>false</playOnMap>
+    <commonality>0</commonality>
+  </SongDef>
+
+  <SongDef>
+    <defName>FBX_Song_Resolution</defName>
+    <clipPath>Music/Resolution</clipPath>
+    <volume>0.85</volume>
+    <playOnMap>false</playOnMap>
+    <commonality>0</commonality>
+  </SongDef>
+
+  <SongDef>
+    <defName>FBX_Song_DarkCityBeats</defName>
+    <clipPath>Music/Dark City Beats</clipPath>
+    <volume>0.85</volume>
+    <playOnMap>false</playOnMap>
+    <commonality>0</commonality>
+  </SongDef>
+
+</Defs>

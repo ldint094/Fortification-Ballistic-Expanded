@@ -1,0 +1,23 @@
+# Local notes / AI handoff files
+AGENTS.md
+AI任务交接.txt
+*.bak
+*.log
+
+# Build outputs and IDE state
+Source/bin/
+Source/obj/
+Source/.vs/
+*.user
+.vscode/
+.opencode/
+scripts/
+
+# Original audio drop folder (runtime copies are tracked under Sounds/Music/)
+/Music/
+
+# OS / editor junk
+Thumbs.db
+.DS_Store
+*.swp
+*.tmp

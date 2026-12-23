@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <FBX_Settings_Category>Fortification - Ballistic</FBX_Settings_Category>
+  <FBX_Settings_GlobalHeader>Global missile explosion multipliers (body base values and warhead offsets)</FBX_Settings_GlobalHeader>
+  <FBX_Settings_Reset>Reset all settings</FBX_Settings_Reset>
+  <FBX_Settings_GlobalDamage>Global explosion damage multiplier: {0}x</FBX_Settings_GlobalDamage>
+  <FBX_Settings_GlobalRadius>Global explosion radius multiplier: {0}x</FBX_Settings_GlobalRadius>
+  <FBX_Settings_GlobalClusterCount>Submunition count multiplier (all cluster warheads): {0}x</FBX_Settings_GlobalClusterCount>
+  <FBX_Settings_GlobalIgnoreWalls>Force all explosions to ignore walls</FBX_Settings_GlobalIgnoreWalls>
+  <FBX_Settings_FullMapStripThickRoof>Strategic nuclear warhead also removes thick rock roofs</FBX_Settings_FullMapStripThickRoof>
+  <FBX_Settings_MissileStrikeMusic>Play music during missile strike events</FBX_Settings_MissileStrikeMusic>
+
+  <FBX_Settings_GasHeader>Chemical gas and anthrax settings</FBX_Settings_GasHeader>
+  <FBX_Settings_GasDuration>Gas / WP smoke / aerosol duration multiplier: {0}x</FBX_Settings_GasDuration>
+  <FBX_Settings_GasLethality>Chemical gas poisoning rate multiplier: {0}x</FBX_Settings_GasLethality>
+
+  <FBX_Settings_WarheadFoldout>{0} Per-warhead settings ({1} warheads)</FBX_Settings_WarheadFoldout>
+  <FBX_Settings_AllIgnoreOn>Enable ignore walls for all</FBX_Settings_AllIgnoreOn>
+  <FBX_Settings_AllIgnoreOff>Disable ignore walls for all</FBX_Settings_AllIgnoreOff>
+  <FBX_Settings_WarheadDamage>Damage {0}x</FBX_Settings_WarheadDamage>
+  <FBX_Settings_WarheadRadius>Radius {0}x</FBX_Settings_WarheadRadius>
+  <FBX_Settings_WarheadClusterCount>Submunitions {0}x</FBX_Settings_WarheadClusterCount>
+  <FBX_Settings_IgnoreWalls>Ignore walls</FBX_Settings_IgnoreWalls>
+
+  <FBX_NukeConditions_Winter>Nuclear detonation: fallout, nuclear winter and EMP triggered.</FBX_NukeConditions_Winter>
+  <FBX_NukeConditions_NoWinter>Nuclear detonation: fallout and EMP triggered.</FBX_NukeConditions_NoWinter>
+
+  <FBX_Anthrax_Unknown>Unknown condition</FBX_Anthrax_Unknown>
+  <FBX_Anthrax_Name>Anthrax</FBX_Anthrax_Name>
+  <FBX_Anthrax_Stage_Onset>Onset</FBX_Anthrax_Stage_Onset>
+  <FBX_Anthrax_Stage_Septic>Septicemia</FBX_Anthrax_Stage_Septic>
+  <FBX_Anthrax_Stage_Failure>Late-stage infection</FBX_Anthrax_Stage_Failure>
+  <FBX_Anthrax_ContaminatedTag>Anthrax contamination</FBX_Anthrax_ContaminatedTag>
+  <FBX_Anthrax_Contact>{0} handled an anthrax-contaminated item ({1}) and may have been exposed.</FBX_Anthrax_Contact>
+  <FBX_Anthrax_UnknownSource>unknown source</FBX_Anthrax_UnknownSource>
+
+</LanguageData>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Fortified.MissileBodyDef[defName="DMSE_MissileBody_AdvancedBallistic"]</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_HeavyHE"]/compatibleBodies</xpath>
+          <value>
+            <li>DMSE_MissileBody_AdvancedBallistic</li>
+            <li>DMSE_MissileBody_Tochka</li>
+            <li>DMSE_MissileBody_AdvancedCruise</li>
+            <li>DMSE_MissileBody_Moskit</li>
+            <li>DMSE_MissileBody_Oniks</li>
+            <li>DMSE_MissileBody_Yj</li>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_EMP"]/compatibleBodies</xpath>
+          <value>
+            <li>DMSE_MissileBody_AdvancedBallistic</li>
+            <li>DMSE_MissileBody_Tochka</li>
+            <li>DMSE_MissileBody_AdvancedCruise</li>
+            <li>DMSE_MissileBody_Moskit</li>
+            <li>DMSE_MissileBody_Oniks</li>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_Thermobaric_Light"]/compatibleBodies</xpath>
+          <value>
+            <li>DMSE_MissileBody_Light</li>
+            <li>DMSE_MissileBody_AdvancedLight</li>
+            <li>DMSE_MissileBody_Maverick</li>
+            <li>DMSE_MissileBody_Tochka</li>
+            <li>DMSE_MissileBody_AdvancedCruise</li>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_Thermobaric_Heavy"]/compatibleBodies</xpath>
+          <value>
+            <li>DMSE_MissileBody_AdvancedBallistic</li>
+            <li>DMSE_MissileBody_Tochka</li>
+            <li>DMSE_MissileBody_AdvancedCruise</li>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_BunkerBuster_Heavy"]/compatibleBodies</xpath>
+          <value>
+            <li>DMSE_MissileBody_AdvancedBallistic</li>
+            <li>DMSE_MissileBody_Tochka</li>
+            <li>DMSE_MissileBody_AdvancedCruise</li>
+            <li>DMSE_MissileBody_Oniks</li>
+            <li>DMSE_MissileBody_Yj</li>
+          </value>
+        </li>
+
+        <!-- 战术核弹头：弹道 / 战斧级巡航 / 圆点U -->
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_Nuclear_Tactical"]/compatibleBodies</xpath>
+          <value>
+            <li>DMSE_MissileBody_AdvancedBallistic</li>
+            <li>DMSE_MissileBody_Tochka</li>
+            <li>DMSE_MissileBody_AdvancedCruise</li>
+          </value>
+        </li>
+
+        <!-- 战略全图核弹头：仅民兵三型 -->
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_Nuclear_FullMap"]/compatibleBodies</xpath>
+          <value>
+            <compatibleBodies>
+              <li>DMSE_MissileBody_AdvancedBallistic</li>
+            </compatibleBodies>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_WhitePhosphorus"]/compatibleBodies</xpath>
+          <value>
+            <li>DMSE_MissileBody_Light</li>
+            <li>DMSE_MissileBody_Maverick</li>
+            <li>DMSE_MissileBody_Tochka</li>
+            <li>DMSE_MissileBody_AdvancedCruise</li>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_ChemGas"]/compatibleBodies</xpath>
+          <value>
+            <li>DMSE_MissileBody_Tochka</li>
+            <li>DMSE_MissileBody_AdvancedBallistic</li>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_BioVirus"]/compatibleBodies</xpath>
+          <value>
+            <li>DMSE_MissileBody_Tochka</li>
+            <li>DMSE_MissileBody_AdvancedCruise</li>
+            <li>DMSE_MissileBody_AdvancedBallistic</li>
+          </value>
+        </li>
+
+      </operations>
+    </match>
+  </Operation>
+</Patch>

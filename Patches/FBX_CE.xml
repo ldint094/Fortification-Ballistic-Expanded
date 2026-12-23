@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Combat Extended</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationAddModExtension">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_HeavyHE"]</xpath>
+          <value><li Class="FortifiedCE.ModExtension_CEExplosion"><armorPenetration>320</armorPenetration><fragmentScale>1.25</fragmentScale></li></value>
+        </li>
+        <li Class="PatchOperationAddModExtension">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_BunkerBuster_Heavy"]</xpath>
+          <value><li Class="FortifiedCE.ModExtension_CEExplosion"><armorPenetration>320</armorPenetration><fragmentScale>0.75</fragmentScale></li></value>
+        </li>
+        <li Class="PatchOperationAddModExtension">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_Nuclear_Tactical"]</xpath>
+          <value><li Class="FortifiedCE.ModExtension_CEExplosion"><armorPenetration>320</armorPenetration><fragmentScale>0.15</fragmentScale></li></value>
+        </li>
+        <li Class="PatchOperationAddModExtension">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_Nuclear_FullMap"]</xpath>
+          <value><li Class="FortifiedCE.ModExtension_CEExplosion"><armorPenetration>320</armorPenetration><fragmentScale>0.05</fragmentScale></li></value>
+        </li>
+        <li Class="PatchOperationAddModExtension">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_Thermobaric_Light" or defName="FBX_Warhead_Thermobaric_Heavy" or defName="FBX_Warhead_EMP" or defName="FBX_Warhead_WhitePhosphorus" or defName="FBX_Warhead_ChemGas" or defName="FBX_Warhead_BioVirus"]</xpath>
+          <value><li Class="FortifiedCE.ModExtension_CEExplosion"><fragmentScale>0</fragmentScale></li></value>
+        </li>
+        <!-- CE preset materials: 81mm toxic mortar shells for chemical warhead, prometheum for white phosphorus. -->
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_ChemGas"]/costList</xpath>
+          <value>
+            <costList>
+              <Steel>40</Steel>
+              <Shell_Toxic>5</Shell_Toxic>
+              <ComponentIndustrial>3</ComponentIndustrial>
+            </costList>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_WhitePhosphorus"]/costList</xpath>
+          <value>
+            <costList>
+              <Steel>50</Steel>
+              <Prometheum>60</Prometheum>
+              <Plasteel>15</Plasteel>
+              <ComponentIndustrial>1</ComponentIndustrial>
+            </costList>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

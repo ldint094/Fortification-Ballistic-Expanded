@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <FBX_Hediff_WhitePhosphorusBurn.label>white phosphorus burn</FBX_Hediff_WhitePhosphorusBurn.label>
+  <FBX_Hediff_WhitePhosphorusBurn.description>White phosphorus adhering to exposed tissue burns continuously and can burn through the same body part until extinguished.</FBX_Hediff_WhitePhosphorusBurn.description>
+  <FBX_Hediff_WP_Poisoning.label>white phosphorus smoke poisoning</FBX_Hediff_WP_Poisoning.label>
+  <FBX_Hediff_WP_Poisoning.description>Respiratory irritation and poisoning caused by inhaling white phosphorus combustion smoke.</FBX_Hediff_WP_Poisoning.description>
+  <FBX_Hediff_MilitaryGas.label>chemical gas poisoning</FBX_Hediff_MilitaryGas.label>
+  <FBX_Hediff_MilitaryGas.description>A military-grade highly toxic gas.</FBX_Hediff_MilitaryGas.description>
+
+  <FBX_Hediff_Anthrax.label>anthrax</FBX_Hediff_Anthrax.label>
+  <FBX_Hediff_Anthrax.description>Infection with Bacillus anthracis. The incubation period is silent; after onset, toxemia develops and causes progressive multi-organ damage. Death usually results from organ failure in late-stage infection.</FBX_Hediff_Anthrax.description>
+  <FBX_Hediff_AnthraxIncubation.label>unknown condition</FBX_Hediff_AnthraxIncubation.label>
+  <FBX_Hediff_AnthraxIncubation.description>An unidentified mild illness of uncertain cause.</FBX_Hediff_AnthraxIncubation.description>
+  <FBX_Hediff_OrganFailure.label>organ failure</FBX_Hediff_OrganFailure.label>
+  <FBX_Hediff_OrganFailure.description>Progressive loss of vital organ function. Late-stage infection.</FBX_Hediff_OrganFailure.description>
+
+</LanguageData>

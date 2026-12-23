@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <FBX_Bullet_WP_Bomblet.label>white phosphorus bomblet</FBX_Bullet_WP_Bomblet.label>
+  <FBX_WP_Ember.label>white phosphorus ember</FBX_WP_Ember.label>
+  <FBX_WP_SmokeCloud.label>white phosphorus smoke</FBX_WP_SmokeCloud.label>
+  <FBX_ChemGasCloud.label>chemical gas cloud</FBX_ChemGasCloud.label>
+  <FBX_BioAerosolCloud.label>anthrax aerosol</FBX_BioAerosolCloud.label>
+  <FBX_NukeWeatherTrigger.label>nuclear detonation</FBX_NukeWeatherTrigger.label>
+  <FBX_NukeTacticalTrigger.label>nuclear detonation</FBX_NukeTacticalTrigger.label>
+
+</LanguageData>

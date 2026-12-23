@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <FBX_Settings_Category>Fortification - Ballistic 弹道扩展</FBX_Settings_Category>
+  <FBX_Settings_GlobalHeader>【一、全局导弹爆炸总倍率（同步弹体基础值与弹头加成）】</FBX_Settings_GlobalHeader>
+  <FBX_Settings_Reset>重置全部设置</FBX_Settings_Reset>
+  <FBX_Settings_GlobalDamage>全局爆炸伤害倍率：{0}x</FBX_Settings_GlobalDamage>
+  <FBX_Settings_GlobalRadius>全局爆炸半径倍率：{0}x</FBX_Settings_GlobalRadius>
+  <FBX_Settings_GlobalClusterCount>子弹药数量倍率（所有子母弹头）：{0}x</FBX_Settings_GlobalClusterCount>
+  <FBX_Settings_GlobalIgnoreWalls>全局强制无视墙体爆炸</FBX_Settings_GlobalIgnoreWalls>
+  <FBX_Settings_FullMapStripThickRoof>战略核弹同时掀翻厚岩顶</FBX_Settings_FullMapStripThickRoof>
+  <FBX_Settings_MissileStrikeMusic>导弹袭击事件播放音乐</FBX_Settings_MissileStrikeMusic>
+
+  <FBX_Settings_GasHeader>【二、毒气与炭疽设置】</FBX_Settings_GasHeader>
+  <FBX_Settings_GasDuration>毒气/白磷烟/气溶胶持续时间倍率：{0}x</FBX_Settings_GasDuration>
+  <FBX_Settings_GasLethality>毒气中毒速度倍率：{0}x</FBX_Settings_GasLethality>
+
+  <FBX_Settings_WarheadFoldout>{0} 【三、按弹头独立设置（共 {1} 种弹头）】</FBX_Settings_WarheadFoldout>
+  <FBX_Settings_AllIgnoreOn>全部开启无视墙体</FBX_Settings_AllIgnoreOn>
+  <FBX_Settings_AllIgnoreOff>全部关闭无视墙体</FBX_Settings_AllIgnoreOff>
+  <FBX_Settings_WarheadDamage>伤害 {0}x</FBX_Settings_WarheadDamage>
+  <FBX_Settings_WarheadRadius>半径 {0}x</FBX_Settings_WarheadRadius>
+  <FBX_Settings_WarheadClusterCount>子弹药 {0}x</FBX_Settings_WarheadClusterCount>
+  <FBX_Settings_IgnoreWalls>无视墙体</FBX_Settings_IgnoreWalls>
+
+  <FBX_NukeConditions_Winter>核爆已触发核落尘、核冬天与电磁脉冲。</FBX_NukeConditions_Winter>
+  <FBX_NukeConditions_NoWinter>核爆已触发核落尘与电磁脉冲。</FBX_NukeConditions_NoWinter>
+
+  <FBX_Anthrax_Unknown>未知状态</FBX_Anthrax_Unknown>
+  <FBX_Anthrax_Name>炭疽</FBX_Anthrax_Name>
+  <FBX_Anthrax_Stage_Onset>发病期</FBX_Anthrax_Stage_Onset>
+  <FBX_Anthrax_Stage_Septic>败血症期</FBX_Anthrax_Stage_Septic>
+  <FBX_Anthrax_Stage_Failure>感染末期</FBX_Anthrax_Stage_Failure>
+  <FBX_Anthrax_ContaminatedTag>炭疽污染</FBX_Anthrax_ContaminatedTag>
+  <FBX_Anthrax_Contact>{0} 接触了被炭疽污染的 {1}，存在感染风险。</FBX_Anthrax_Contact>
+  <FBX_Anthrax_UnknownSource>未知污染源</FBX_Anthrax_UnknownSource>
+
+</LanguageData>

@@ -1,0 +1,665 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ==================== 支援状态与实体 ==================== -->
+
+  <!-- 白磷黏附灼伤（绑定单个体表部位，持续烧穿） -->
+  <HediffDef>
+    <defName>FBX_Hediff_WhitePhosphorusBurn</defName>
+    <label>白磷灼伤</label>
+    <description>白磷黏附体表后持续燃烧，可烧穿同一部位直至熄灭。</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.85, 0.55)</defaultLabelColor>
+    <makesSickThought>true</makesSickThought>
+    <initialSeverity>0.30</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.80</severityPerDay>
+      </li>
+      <li Class="FBExpanded.HediffCompProperties_WhitePhosphorus" />
+    </comps>
+    <stages>
+      <li>
+        <minSeverity>0.05</minSeverity>
+        <label>灼烧</label>
+        <painOffset>0.22</painOffset>
+      </li>
+      <li>
+        <minSeverity>0.40</minSeverity>
+        <label>深层灼烧</label>
+        <painOffset>0.42</painOffset>
+      </li>
+      <li>
+        <minSeverity>0.75</minSeverity>
+        <label>碳化</label>
+        <painOffset>0.60</painOffset>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 白磷烟雾吸入中毒 -->
+  <HediffDef>
+    <defName>FBX_Hediff_WP_Poisoning</defName>
+    <label>白磷烟雾中毒</label>
+    <description>吸入白磷燃烧烟雾引起的呼吸道刺激与中毒。</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.88, 0.88, 0.72)</defaultLabelColor>
+    <lethalSeverity>1.0</lethalSeverity>
+    <makesSickThought>true</makesSickThought>
+    <tendable>true</tendable>
+    <initialSeverity>0.10</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>10</baseTendDurationHours>
+        <severityPerDayTended>-0.6</severityPerDayTended>
+      </li>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.25</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <minSeverity>0.05</minSeverity>
+        <label>呛咳</label>
+        <painOffset>0.08</painOffset>
+        <vomitMtbDays>0.6</vomitMtbDays>
+        <capMods>
+          <li><capacity>Breathing</capacity><offset>-0.12</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.35</minSeverity>
+        <label>中毒</label>
+        <painOffset>0.24</painOffset>
+        <vomitMtbDays>0.2</vomitMtbDays>
+        <capMods>
+          <li><capacity>Breathing</capacity><offset>-0.30</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.18</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.70</minSeverity>
+        <label>危重</label>
+        <painOffset>0.45</painOffset>
+        <vomitMtbDays>0.1</vomitMtbDays>
+        <capMods>
+          <li><capacity>Breathing</capacity><offset>-0.55</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.45</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>FBX_Hediff_MilitaryGas</defName>
+    <label>毒气中毒</label>
+    <description>吸入军用烈性毒气后的急性中毒表现。</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.72, 0.88, 0.25)</defaultLabelColor>
+    <lethalSeverity>1.0</lethalSeverity>
+    <makesSickThought>true</makesSickThought>
+    <tendable>true</tendable>
+    <initialSeverity>0.12</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>8</baseTendDurationHours>
+        <severityPerDayTended>-0.8</severityPerDayTended>
+      </li>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.08</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <minSeverity>0.05</minSeverity>
+        <label>刺激</label>
+        <painOffset>0.12</painOffset>
+        <vomitMtbDays>0.4</vomitMtbDays>
+        <capMods>
+          <li><capacity>Breathing</capacity><offset>-0.15</offset></li>
+          <li><capacity>Sight</capacity><offset>-0.15</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.30</minSeverity>
+        <label>中毒</label>
+        <painOffset>0.30</painOffset>
+        <vomitMtbDays>0.15</vomitMtbDays>
+        <capMods>
+          <li><capacity>Breathing</capacity><offset>-0.35</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.25</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.25</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.65</minSeverity>
+        <label>危重</label>
+        <painOffset>0.55</painOffset>
+        <vomitMtbDays>0.08</vomitMtbDays>
+        <capMods>
+          <li><capacity>Breathing</capacity><offset>-0.65</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.55</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.55</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 炭疽：潜伏期显示“未知状态”，发病后显示炭疽并逐步造成器官损伤 -->
+  <HediffDef>
+    <defName>FBX_Hediff_Anthrax</defName>
+    <label>炭疽</label>
+    <description>炭疽芽孢杆菌感染。潜伏期无明显症状，发病后出现毒血症并造成多器官进行性损伤，常在感染末期因器官衰竭死亡。</description>
+    <hediffClass>FBExpanded.Hediff_Anthrax</hediffClass>
+    <defaultLabelColor>(0.72, 0.55, 0.45)</defaultLabelColor>
+    <lethalSeverity>1.0</lethalSeverity>
+    <initialSeverity>0.05</initialSeverity>
+    <makesSickThought>true</makesSickThought>
+    <tendable>true</tendable>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>0.50</severityPerDay>
+      </li>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>10</baseTendDurationHours>
+        <severityPerDayTended>-0.12</severityPerDayTended>
+      </li>
+      <li Class="FBExpanded.HediffCompProperties_Anthrax">
+        <onsetSeverity>0.25</onsetSeverity>
+        <organDamageStartSeverity>0.35</organDamageStartSeverity>
+        <organDamageIntervalTicks>6000</organDamageIntervalTicks>
+        <organDamageMin>1.0</organDamageMin>
+        <organDamageMax>2.5</organDamageMax>
+        <organFailureSeverity>0.90</organFailureSeverity>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <minSeverity>0.01</minSeverity>
+      </li>
+      <li>
+        <minSeverity>0.25</minSeverity>
+        <painOffset>0.18</painOffset>
+        <vomitMtbDays>2.0</vomitMtbDays>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.10</offset></li>
+          <li><capacity>Breathing</capacity><offset>-0.12</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.08</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.55</minSeverity>
+        <painOffset>0.38</painOffset>
+        <vomitMtbDays>0.8</vomitMtbDays>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.25</offset></li>
+          <li><capacity>Breathing</capacity><offset>-0.25</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.25</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.85</minSeverity>
+        <painOffset>0.55</painOffset>
+        <lifeThreatening>true</lifeThreatening>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.45</offset></li>
+          <li><capacity>Breathing</capacity><offset>-0.45</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.45</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>FBX_Hediff_AnthraxIncubation</defName>
+    <label>未知状态</label>
+    <description>一种原因不明的轻度不适，尚未明确病因。</description>
+    <hediffClass>FBExpanded.Hediff_AnthraxIncubation</hediffClass>
+    <defaultLabelColor>(0.78, 0.78, 0.72)</defaultLabelColor>
+    <initialSeverity>0.20</initialSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <stages>
+      <li>
+        <minSeverity>0.01</minSeverity>
+        <painOffset>0.02</painOffset>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.03</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.02</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>FBX_Hediff_OrganFailure</defName>
+    <label>器官衰竭</label>
+    <description>重要器官功能进行性丧失，已进入感染末期。</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.78, 0.30, 0.28)</defaultLabelColor>
+    <lethalSeverity>1.0</lethalSeverity>
+    <initialSeverity>0.05</initialSeverity>
+    <tendable>false</tendable>
+    <stages>
+      <li>
+        <minSeverity>0.01</minSeverity>
+        <lifeThreatening>true</lifeThreatening>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 白磷子弹药：只燃烧，不产生爆炸伤害 -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>FBX_Bullet_WP_Bomblet</defName>
+    <label>白磷燃烧子弹药</label>
+    <thingClass>FBExpanded.Projectile_WhitePhosphorus</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/ShellIncendiary</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>0.85</drawSize>
+      <color>(1, 0.98, 0.85)</color>
+    </graphicData>
+    <projectile>
+      <speed>19</speed>
+      <flyOverhead>true</flyOverhead>
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef>
+    <defName>FBX_WP_Ember</defName>
+    <label>白磷余烬</label>
+    <thingClass>FBExpanded.Thing_WPEmber</thingClass>
+    <category>Ethereal</category>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <useHitPoints>false</useHitPoints>
+    <selectable>false</selectable>
+    <drawerType>None</drawerType>
+  </ThingDef>
+
+  <ThingDef>
+    <defName>FBX_WP_SmokeCloud</defName>
+    <label>白磷烟雾</label>
+    <thingClass>FBExpanded.Thing_WPSmokeCloud</thingClass>
+    <category>Ethereal</category>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Gas</altitudeLayer>
+    <useHitPoints>false</useHitPoints>
+    <selectable>false</selectable>
+    <drawerType>None</drawerType>
+  </ThingDef>
+
+  <ThingDef>
+    <defName>FBX_ChemGasCloud</defName>
+    <label>毒气云</label>
+    <thingClass>FBExpanded.Thing_ChemGasCloud</thingClass>
+    <category>Ethereal</category>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Gas</altitudeLayer>
+    <useHitPoints>false</useHitPoints>
+    <selectable>false</selectable>
+    <drawerType>None</drawerType>
+  </ThingDef>
+
+  <ThingDef>
+    <defName>FBX_BioAerosolCloud</defName>
+    <label>炭疽气溶胶</label>
+    <thingClass>FBExpanded.Thing_BioAerosolCloud</thingClass>
+    <category>Ethereal</category>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Gas</altitudeLayer>
+    <useHitPoints>false</useHitPoints>
+    <selectable>false</selectable>
+    <drawerType>None</drawerType>
+  </ThingDef>
+
+  <ThingDef>
+    <defName>FBX_NukeWeatherTrigger</defName>
+    <label>核爆</label>
+    <thingClass>FBExpanded.Thing_FullMapNukeEffect</thingClass>
+    <category>Ethereal</category>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <selectable>false</selectable>
+    <drawerType>None</drawerType>
+  </ThingDef>
+
+  <ThingDef>
+    <defName>FBX_NukeTacticalTrigger</defName>
+    <label>核爆</label>
+    <thingClass>FBExpanded.Thing_TacticalNukeEffect</thingClass>
+    <category>Ethereal</category>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <selectable>false</selectable>
+    <drawerType>None</drawerType>
+  </ThingDef>
+
+  <!-- ==================== 10 款弹头定义 ==================== -->
+
+  <Fortified.MissilePartDef>
+    <defName>FBX_Warhead_HeavyHE</defName>
+    <label>重型高爆弹头</label>
+    <designWord>HeavyHE</designWord>
+    <description>高爆杀伤战斗部。以冲击波与破片杀伤暴露人员、轻型工事和集结目标。</description>
+    <category>Warhead</category>
+    <compatibleBodies><li>DMSE_MissileBody_LegacyBallistic</li></compatibleBodies>
+    <explosionRadiusOffset>5</explosionRadiusOffset>
+    <damageAmountOffset>260</damageAmountOffset>
+    <damageDefOverride>Bomb</damageDefOverride>
+    <warheadEffect Class="Fortified.WarheadEffect_StagedDetonation">
+      <referenceCapacity>9</referenceCapacity>
+      <explosionEffect>GiantExplosion</explosionEffect>
+      <craterDef>CraterLarge</craterDef>
+      <flashIntensity>0.65</flashIntensity>
+      <stages>
+        <li>
+          <countdown>12</countdown>
+          <radius>11.9</radius>
+          <damamgeDef>Bomb</damamgeDef>
+          <amount>140</amount>
+          <armorPenetration>0.85</armorPenetration>
+          <damageFalloff>true</damageFalloff>
+          <postExplosionSpawnThingDef>Filth_RubbleRock</postExplosionSpawnThingDef>
+          <postExplosionSpawnChance>0.2</postExplosionSpawnChance>
+          <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+        </li>
+      </stages>
+    </warheadEffect>
+    <costList><Steel>80</Steel><Chemfuel>100</Chemfuel><Plasteel>15</Plasteel><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <researchPrerequisites><li>MicroelectronicsBasics</li></researchPrerequisites>
+  </Fortified.MissilePartDef>
+
+  <Fortified.MissilePartDef>
+    <defName>FBX_Warhead_EMP</defName>
+    <label>重型EMP弹头</label>
+    <designWord>HeavyEMP</designWord>
+    <description>电磁脉冲战斗部。起爆后产生强电磁脉冲，瘫痪电子设备与机械单位。</description>
+    <category>Warhead</category>
+    <compatibleBodies><li>DMSE_MissileBody_LegacyBallistic</li></compatibleBodies>
+    <explosionRadiusOffset>6</explosionRadiusOffset>
+    <damageAmountOffset>-120</damageAmountOffset>
+    <damageDefOverride>EMP</damageDefOverride>
+    <warheadEffect Class="Fortified.WarheadEffect_StagedDetonation">
+      <referenceCapacity>0</referenceCapacity>
+      <flashIntensity>0.4</flashIntensity>
+      <stages>
+        <li>
+          <countdown>0</countdown>
+          <radius>24.9</radius>
+          <damamgeDef>EMP</damamgeDef>
+          <amount>180</amount>
+          <armorPenetration>2.0</armorPenetration>
+          <damageFalloff>false</damageFalloff>
+          <explosionSound>Explosion_EMP</explosionSound>
+        </li>
+      </stages>
+    </warheadEffect>
+    <costList><Steel>50</Steel><Plasteel>20</Plasteel><ComponentIndustrial>8</ComponentIndustrial><ComponentSpacer>1</ComponentSpacer></costList>
+    <researchPrerequisites><li>MicroelectronicsBasics</li></researchPrerequisites>
+  </Fortified.MissilePartDef>
+
+  <Fortified.MissilePartDef>
+    <defName>FBX_Warhead_Thermobaric_Light</defName>
+    <label>轻型温压弹头</label>
+    <designWord>Thermo-L</designWord>
+    <description>温压战斗部。二次起爆形成高温超压云团，适于杀伤掩体、洞穴和建筑物内目标。</description>
+    <category>Warhead</category>
+    <compatibleBodies><li>DMSE_MissileBody_LegacyBallistic</li></compatibleBodies>
+    <explosionRadiusOffset>2.5</explosionRadiusOffset>
+    <damageAmountOffset>90</damageAmountOffset>
+    <damageDefOverride>Bomb</damageDefOverride>
+    <warheadEffect Class="Fortified.WarheadEffect_StagedDetonation">
+      <referenceCapacity>0</referenceCapacity>
+      <craterDef>CraterMedium</craterDef>
+      <flashIntensity>0.55</flashIntensity>
+      <stages>
+        <li>
+          <countdown>8</countdown>
+          <radius>8.9</radius>
+          <damamgeDef>Bomb</damamgeDef>
+          <amount>95</amount>
+          <armorPenetration>0.7</armorPenetration>
+          <damageFalloff>true</damageFalloff>
+          <chanceToStartFire>0.55</chanceToStartFire>
+          <explosionSound>MortarBomb_Explode</explosionSound>
+        </li>
+        <li>
+          <countdown>22</countdown>
+          <radius>7.9</radius>
+          <damamgeDef>Flame</damamgeDef>
+          <amount>32</amount>
+          <chanceToStartFire>0.75</chanceToStartFire>
+        </li>
+      </stages>
+    </warheadEffect>
+    <costList><Steel>35</Steel><Chemfuel>80</Chemfuel><ComponentIndustrial>1</ComponentIndustrial></costList>
+    <researchPrerequisites><li>MicroelectronicsBasics</li></researchPrerequisites>
+    <modExtensions><li Class="Fortified.MissileCookOffExtension"><radiusOffset>1.5</radiusOffset><chanceToStartFire>0.8</chanceToStartFire></li></modExtensions>
+  </Fortified.MissilePartDef>
+
+  <Fortified.MissilePartDef>
+    <defName>FBX_Warhead_Thermobaric_Heavy</defName>
+    <label>重型温压弹头</label>
+    <designWord>Thermo-H</designWord>
+    <description>重型温压战斗部。大装药云爆，覆盖范围广，兼具持续燃烧效应。</description>
+    <category>Warhead</category>
+    <compatibleBodies><li>DMSE_MissileBody_LegacyBallistic</li></compatibleBodies>
+    <explosionRadiusOffset>6</explosionRadiusOffset>
+    <damageAmountOffset>220</damageAmountOffset>
+    <damageDefOverride>Bomb</damageDefOverride>
+    <warheadEffect Class="Fortified.WarheadEffect_StagedDetonation">
+      <referenceCapacity>0</referenceCapacity>
+      <explosionEffect>GiantExplosion</explosionEffect>
+      <craterDef>CraterLarge</craterDef>
+      <flashIntensity>0.85</flashIntensity>
+      <stages>
+        <li>
+          <countdown>8</countdown>
+          <radius>18.9</radius>
+          <damamgeDef>Bomb</damamgeDef>
+          <amount>135</amount>
+          <armorPenetration>0.9</armorPenetration>
+          <damageFalloff>true</damageFalloff>
+          <chanceToStartFire>0.65</chanceToStartFire>
+          <explosionSound>Explosion_GiantBomb</explosionSound>
+        </li>
+        <li>
+          <countdown>28</countdown>
+          <radius>16.9</radius>
+          <damamgeDef>Flame</damamgeDef>
+          <amount>45</amount>
+          <armorPenetration>0.6</armorPenetration>
+          <preExplosionSpawnThingDef>Filth_Fuel</preExplosionSpawnThingDef>
+          <preExplosionSpawnChance>0.35</preExplosionSpawnChance>
+          <preExplosionSpawnThingCount>20</preExplosionSpawnThingCount>
+          <chanceToStartFire>0.85</chanceToStartFire>
+        </li>
+      </stages>
+    </warheadEffect>
+    <costList><Steel>60</Steel><Chemfuel>150</Chemfuel><Plasteel>20</Plasteel><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <researchPrerequisites><li>Fabrication</li></researchPrerequisites>
+    <modExtensions><li Class="Fortified.MissileCookOffExtension"><radiusOffset>3</radiusOffset><chanceToStartFire>0.9</chanceToStartFire></li></modExtensions>
+  </Fortified.MissilePartDef>
+
+  <Fortified.MissilePartDef>
+    <defName>FBX_Warhead_BunkerBuster_Heavy</defName>
+    <label>重型钻地弹头</label>
+    <designWord>DeepBunker</designWord>
+    <description>侵彻战斗部。高密度侵彻体穿透厚岩顶与加固工事后起爆。</description>
+    <category>Warhead</category>
+    <compatibleBodies><li>DMSE_MissileBody_LegacyBallistic</li></compatibleBodies>
+    <explosionRadiusOffset>1</explosionRadiusOffset>
+    <damageAmountOffset>180</damageAmountOffset>
+    <damageDefOverride>Bomb</damageDefOverride>
+    <warheadEffect Class="Fortified.WarheadEffect_TungstenPenetrator">
+      <damageAmount>650</damageAmount>
+    </warheadEffect>
+    <costList><Steel>80</Steel><Plasteel>60</Plasteel><Uranium>30</Uranium><ComponentIndustrial>3</ComponentIndustrial></costList>
+    <researchPrerequisites><li>Fabrication</li></researchPrerequisites>
+  </Fortified.MissilePartDef>
+
+  <Fortified.MissilePartDef>
+    <defName>FBX_Warhead_Nuclear_Tactical</defName>
+    <label>战术核弹头</label>
+    <designWord>TacNuke</designWord>
+    <description>战术核战斗部。低当量核装药，摧毁杀伤半径内工事与人员，并造成核落尘与电磁脉冲。</description>
+    <category>Warhead</category>
+    <compatibleBodies><li>DMSE_MissileBody_LegacyBallistic</li></compatibleBodies>
+    <explosionRadiusOffset>8</explosionRadiusOffset>
+    <damageAmountOffset>450</damageAmountOffset>
+    <damageDefOverride>BombSuper</damageDefOverride>
+    <warheadEffect Class="Fortified.WarheadEffect_StagedDetonation">
+      <referenceCapacity>0</referenceCapacity>
+      <explosionEffect>GiantExplosion</explosionEffect>
+      <craterDef>CraterLarge</craterDef>
+      <flashIntensity>0.9</flashIntensity>
+      <stages>
+        <li>
+          <countdown>0</countdown>
+          <radius>46</radius>
+          <damamgeDef>EMP</damamgeDef>
+          <amount>120</amount>
+          <armorPenetration>2.0</armorPenetration>
+          <damageFalloff>false</damageFalloff>
+          <explosionSound>Explosion_EMP</explosionSound>
+          <postExplosionSpawnThingDef>FBX_NukeTacticalTrigger</postExplosionSpawnThingDef>
+          <postExplosionSpawnChance>1</postExplosionSpawnChance>
+          <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+        </li>
+        <li>
+          <countdown>12</countdown>
+          <radius>42</radius>
+          <damamgeDef>Bomb</damamgeDef>
+          <amount>130</amount>
+          <armorPenetration>1.2</armorPenetration>
+          <damageFalloff>true</damageFalloff>
+          <chanceToStartFire>0.35</chanceToStartFire>
+          <explosionSound>Explosion_GiantBomb</explosionSound>
+        </li>
+        <li>
+          <countdown>30</countdown>
+          <radius>50</radius>
+          <damamgeDef>Stun</damamgeDef>
+          <amount>90</amount>
+          <damageFalloff>false</damageFalloff>
+        </li>
+      </stages>
+    </warheadEffect>
+    <costList><Uranium>50</Uranium><Plasteel>50</Plasteel><Chemfuel>60</Chemfuel><ComponentIndustrial>6</ComponentIndustrial><ComponentSpacer>3</ComponentSpacer></costList>
+    <researchPrerequisites><li>Fabrication</li></researchPrerequisites>
+  </Fortified.MissilePartDef>
+
+  <Fortified.MissilePartDef>
+    <defName>FBX_Warhead_Nuclear_FullMap</defName>
+    <label>战略核弹头</label>
+    <designWord>StrategicNuke</designWord>
+    <description>战略核战斗部。大当量核装药，起爆后冲击波覆盖整张地图，并引发核落尘、核冬天与电磁脉冲。</description>
+    <category>Warhead</category>
+    <compatibleBodies><li>DMSE_MissileBody_LegacyBallistic</li></compatibleBodies>
+    <explosionRadiusOffset>16</explosionRadiusOffset>
+    <damageAmountOffset>950</damageAmountOffset>
+    <damageDefOverride>BombSuper</damageDefOverride>
+    <warheadEffect Class="Fortified.WarheadEffect_StagedDetonation">
+      <referenceCapacity>0</referenceCapacity>
+      <explosionEffect>GiantExplosion</explosionEffect>
+      <craterDef>CraterLarge</craterDef>
+      <flashIntensity>1.0</flashIntensity>
+      <stages>
+        <li>
+          <countdown>0</countdown>
+          <radius>50</radius>
+          <damamgeDef>EMP</damamgeDef>
+          <amount>150</amount>
+          <armorPenetration>2.0</armorPenetration>
+          <damageFalloff>false</damageFalloff>
+          <explosionSound>Explosion_GiantBomb</explosionSound>
+          <postExplosionSpawnThingDef>FBX_NukeWeatherTrigger</postExplosionSpawnThingDef>
+          <postExplosionSpawnChance>1</postExplosionSpawnChance>
+          <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+        </li>
+      </stages>
+    </warheadEffect>
+    <costList><Uranium>180</Uranium><Plasteel>120</Plasteel><Steel>120</Steel><Chemfuel>100</Chemfuel><ComponentIndustrial>10</ComponentIndustrial><ComponentSpacer>8</ComponentSpacer></costList>
+    <researchPrerequisites><li>AdvancedFabrication</li></researchPrerequisites>
+  </Fortified.MissilePartDef>
+
+  <!-- 白磷弹头：抛撒更多燃烧子弹药，不产生爆炸伤害 -->
+  <Fortified.MissilePartDef>
+    <defName>FBX_Warhead_WhitePhosphorus</defName>
+    <label>白磷弹头</label>
+    <designWord>WP-Chem</designWord>
+    <description>白磷燃烧战斗部。抛撒白磷燃烧子弹药，附着体表与可燃物持续燃烧；烟雾具有吸入毒性。</description>
+    <category>Warhead</category>
+    <compatibleBodies><li>DMSE_MissileBody_LegacyBallistic</li></compatibleBodies>
+    <warheadEffect Class="Fortified.WarheadEffect_ClusterBomblets">
+      <projectile>FBX_Bullet_WP_Bomblet</projectile>
+      <clusterBurstCount>48</clusterBurstCount>
+      <countPerCapacity>6</countPerCapacity>
+      <forceMissingRange>18</forceMissingRange>
+      <maxCount>120</maxCount>
+    </warheadEffect>
+    <costList><Steel>50</Steel><Chemfuel>120</Chemfuel><Plasteel>15</Plasteel><ComponentIndustrial>1</ComponentIndustrial></costList>
+    <researchPrerequisites><li>MicroelectronicsBasics</li></researchPrerequisites>
+    <modExtensions><li Class="Fortified.MissileCookOffExtension"><radiusOffset>1.5</radiusOffset><chanceToStartFire>0.8</chanceToStartFire></li></modExtensions>
+  </Fortified.MissilePartDef>
+
+  <Fortified.MissilePartDef>
+    <defName>FBX_Warhead_ChemGas</defName>
+    <label>毒气弹头</label>
+    <designWord>ChemGas</designWord>
+    <description>化学战斗部。释放军用烈性毒气云团。</description>
+    <category>Warhead</category>
+    <compatibleBodies><li>DMSE_MissileBody_LegacyBallistic</li></compatibleBodies>
+    <explosionRadiusOffset>0</explosionRadiusOffset>
+    <damageAmountOffset>-100</damageAmountOffset>
+    <damageDefOverride>Smoke</damageDefOverride>
+    <warheadEffect Class="Fortified.WarheadEffect_StagedDetonation">
+      <referenceCapacity>0</referenceCapacity>
+      <stages>
+        <li>
+          <countdown>0</countdown>
+          <radius>14.9</radius>
+          <damamgeDef>Smoke</damamgeDef>
+          <amount>10</amount>
+          <postExplosionSpawnThingDef>FBX_ChemGasCloud</postExplosionSpawnThingDef>
+          <postExplosionSpawnChance>1</postExplosionSpawnChance>
+          <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+        </li>
+      </stages>
+    </warheadEffect>
+    <costList><Steel>40</Steel><Chemfuel>80</Chemfuel><ComponentIndustrial>3</ComponentIndustrial></costList>
+    <researchPrerequisites><li>MicroelectronicsBasics</li></researchPrerequisites>
+  </Fortified.MissilePartDef>
+
+  <Fortified.MissilePartDef>
+    <defName>FBX_Warhead_BioVirus</defName>
+    <label>生化弹头</label>
+    <designWord>BioVirus</designWord>
+    <description>生物战斗部。播撒炭疽芽孢气溶胶，感染后经潜伏期发病并导致多器官进行性损伤，常在感染末期因器官衰竭死亡；污染物可经接触传播。</description>
+    <category>Warhead</category>
+    <compatibleBodies><li>DMSE_MissileBody_LegacyBallistic</li></compatibleBodies>
+    <explosionRadiusOffset>0</explosionRadiusOffset>
+    <damageAmountOffset>-110</damageAmountOffset>
+    <damageDefOverride>Smoke</damageDefOverride>
+    <warheadEffect Class="Fortified.WarheadEffect_StagedDetonation">
+      <referenceCapacity>0</referenceCapacity>
+      <stages>
+        <li>
+          <countdown>0</countdown>
+          <radius>13.9</radius>
+          <damamgeDef>Smoke</damamgeDef>
+          <amount>8</amount>
+          <postExplosionSpawnThingDef>FBX_BioAerosolCloud</postExplosionSpawnThingDef>
+          <postExplosionSpawnChance>1</postExplosionSpawnChance>
+          <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+        </li>
+      </stages>
+    </warheadEffect>
+    <costList><Steel>45</Steel><MedicineUltratech>20</MedicineUltratech><ComponentIndustrial>5</ComponentIndustrial><ComponentSpacer>1</ComponentSpacer></costList>
+    <researchPrerequisites><li>Fabrication</li></researchPrerequisites>
+  </Fortified.MissilePartDef>
+
+</Defs>
