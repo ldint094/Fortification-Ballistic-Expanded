@@ -81,7 +81,7 @@ Harmony > Core + DLC > Combat Extended > Fortified Features Framework > Fortific
 - **核弹**：
   - 战术核弹：可配置穿墙、核落尘、EMP，35% 概率核冬天。
   - 战略核弹：全图分圈冲击波控制器、厚岩顶剥离、核落尘/核冬天/EMP；支持同一地图重复引爆。
-- **导弹袭击音乐**：在敌方导弹发射/来袭警报出现时开始从 `Sounds/Music/` 的 5 首 OGG 随机播放；导弹仍在来袭（含装填间隙 120 秒缓冲）时循环播放并压制原版音乐，导弹不再来袭且音乐结束后恢复原版音乐；模组设置可关闭。
+- **导弹袭击音乐**：在敌方导弹发射/来袭警报出现时开始从 `Sounds/Music/` 的 5 首 OGG 随机播放；导弹仍在来袭（含装填间隙 120 秒缓冲）时循环播放并压制原版音乐，导弹不再来袭且音乐结束后恢复原版音乐；模组设置可关闭。警报音乐来源标注为 WARNO。
 - **模组设置**：全局伤害/半径/子弹药倍率、全局穿墙、全图核弹掀顶、毒气/气溶胶持续时间与中毒速度、白磷建筑伤害倍率、炭疽沾染开关、关闭敌方殖民地屋顶塌方与发现区域提示、来袭导弹音乐开关、每弹头独立倍率与穿墙、`重置全部设置`。
 
 ### 核心 Hook 架构
@@ -118,6 +118,8 @@ Harmony > Core + DLC > Combat Extended > Fortified Features Framework > Fortific
 
 ### 下载与安装
 
+Steam 创意工坊：https://steamcommunity.com/sharedfiles/filedetails/?id=3862269956
+
 1. 将整个文件夹放入 `RimWorld/Mods/`（文件夹名任意，`About/About.xml` 已包含 `packageId: ldiot094.fb.expanded`）。
 2. 在 RimWorld 模组列表中启用；1.7 会加载 `1.7/Assemblies/FBExpanded.dll`、`Defs/`、`Patches/`、`Languages/` 与 `Sounds/`。
 3. 预编译 DLL 为最新 Release 构建，可直接测试；源码位于 `Source/FBExpanded.cs`。
@@ -153,6 +155,8 @@ dotnet build -c Release -p:RimWorldDir="<RimWorld install>" -p:HarmonyDir="<fold
 
 **Fortification - Ballistic 弹道扩展 (FB Expanded)** is a RimWorld 1.7 (Waylith / .NET 10) add-on for Fortified Features Framework, Fortification - Ballistic and DMSE.
 
+**Steam Workshop:** https://steamcommunity.com/sharedfiles/filedetails/?id=3862269956
+
 **Requirements**
 - Required: Harmony, Fortified Features Framework.
 - Missile content: Fortification - Ballistic and DMSE (with its own dependencies, including Dead Man's Switch Core / required DLC).
@@ -170,7 +174,7 @@ dotnet build -c Release -p:RimWorldDir="<RimWorld install>" -p:HarmonyDir="<fold
 - Anthrax system: invisible 1-day aerosol, exposure stacking, incubation shows only “Unknown condition” (no anthrax hediff exists until onset, so health UI never shows it early), onset progress/immunity/days-to-death tooltip, progressive organ damage, organ-failure death, vanilla-style gradual tending/immunity recovery (no instant cure), contamination limited to aerosol-contaminated persons/items and gear present at infection (no item-to-item spread, no auto-contaminating newly acquired gear), fire decontamination, plus a settings toggle for the contamination mechanic.
 - Decontamination warhead: clears anthrax contamination tags in the impact area and removes anthrax/organ-failure and vanilla disease symptoms from dead corpses only (living pawns unaffected); costs 5 Glitterworld medicine and other materials similar to the biological warhead.
 - Strategic nuclear strike supports repeated detonations on the same map.
-- Missile-strike alert music: 5 OGG tracks in `Sounds/Music/`, starts on enemy launch/alert, loops while missiles are incoming and suppresses vanilla music until the threat ends, with a settings toggle.
+- Missile-strike alert music: 5 OGG tracks in `Sounds/Music/`, starts on enemy launch/alert, loops while missiles are incoming and suppresses vanilla music until the threat ends, with a settings toggle. Alert music is credited to WARNO.
 
 **Repository layout**
 
