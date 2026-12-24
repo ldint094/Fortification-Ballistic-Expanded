@@ -1964,6 +1964,7 @@ namespace FBExpanded
         private static PropertyInfo mapDefWavesProp;
         private static FieldInfo waveDefenderField;
         private static FieldInfo waveTargetsField;
+        private static PropertyInfo waveTargetMissileProp;
 
         private static bool MusicEnabled => FBExpandedMod.Settings?.missileStrikeMusicEnabled ?? true;
 
@@ -1994,11 +1995,13 @@ namespace FBExpanded
                 }
                 Type mapAdType = AccessTools.TypeByName("Fortified.MapComponent_AirDefense");
                 Type waveType = AccessTools.TypeByName("Fortified.AirDefenseWave");
+                Type targetType = AccessTools.TypeByName("Fortified.AirDefenseTarget");
                 if (mapAdType != null && waveType != null)
                 {
                     mapDefWavesProp = AccessTools.Property(mapAdType, "Waves");
                     waveDefenderField = AccessTools.Field(waveType, "defenderFaction");
                     waveTargetsField = AccessTools.Field(waveType, "targets");
+                    waveTargetMissileProp = targetType != null ? AccessTools.Property(targetType, "Missile") : null;
                 }
             }
             catch
@@ -2031,7 +2034,7 @@ namespace FBExpanded
         private static bool MapIncomingActive()
         {
             EnsureReflection();
-            if (mapDefWavesProp == null) return false;
+            if (mapDefWavesProp == null || waveTargetMissileProp == null) return false;
             List<Map> maps = Find.Maps;
             if (maps == null) return false;
             Type mapAdType = mapDefWavesProp.DeclaringType;
@@ -2047,7 +2050,14 @@ namespace FBExpanded
                     if (wave == null) continue;
                     Faction defender = waveDefenderField?.GetValue(wave) as Faction;
                     if (defender == null || !defender.IsPlayer) continue;
-                    if (waveTargetsField?.GetValue(wave) is ICollection targets && targets.Count > 0) return true;
+                    if (!(waveTargetsField?.GetValue(wave) is IEnumerable targets)) continue;
+                    foreach (object target in targets)
+                    {
+                        if (target == null) continue;
+                        // Air defense waves also contain drop pods and player shuttles; only actual incoming-missile payloads count.
+                        object missile = waveTargetMissileProp.GetValue(target);
+                        if (missile != null) return true;
+                    }
                 }
             }
             return false;

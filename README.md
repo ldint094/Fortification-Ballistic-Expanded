@@ -118,7 +118,7 @@ Harmony > Core + DLC > Combat Extended > Fortified Features Framework > Fortific
 
 ### 下载与安装
 
-1. 将整个文件夹放入 `RimWorld/Mods/`（文件夹名任意，`About/About.xml` 已包含 `packageId: local.fb.expanded`）。
+1. 将整个文件夹放入 `RimWorld/Mods/`（文件夹名任意，`About/About.xml` 已包含 `packageId: ldiot094.fb.expanded`）。
 2. 在 RimWorld 模组列表中启用；1.7 会加载 `1.7/Assemblies/FBExpanded.dll`、`Defs/`、`Patches/`、`Languages/` 与 `Sounds/`。
 3. 预编译 DLL 为最新 Release 构建，可直接测试；源码位于 `Source/FBExpanded.cs`。
 
