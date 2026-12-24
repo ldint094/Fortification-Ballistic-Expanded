@@ -3,8 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Text;
 using HarmonyLib;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 
@@ -45,12 +47,12 @@ namespace FBExpanded
 
         public float gasDurationMult = 1.0f;
         public float gasLethalityMult = 1.0f;
-        public bool virusContagionEnabled = true;
-        public float virusSpreadRadius = 3.8f;
-        public float virusSpreadChanceMult = 1.0f;
-
         public bool fullMapNukeStripThickRoof = true;
         public bool missileStrikeMusicEnabled = true;
+        public bool disableEnemyColonyRoofCollapseAlerts = true;
+
+        public float wpBuildingDamageMult = 2.5f;
+        public bool anthraxContaminationEnabled = true;
 
         public List<WarheadSettingEntry> warheadEntries = new List<WarheadSettingEntry>();
 
@@ -63,12 +65,12 @@ namespace FBExpanded
 
             Scribe_Values.Look(ref gasDurationMult, "gasDurationMult", 1.0f);
             Scribe_Values.Look(ref gasLethalityMult, "gasLethalityMult", 1.0f);
-            Scribe_Values.Look(ref virusContagionEnabled, "virusContagionEnabled", true);
-            Scribe_Values.Look(ref virusSpreadRadius, "virusSpreadRadius", 3.8f);
-            Scribe_Values.Look(ref virusSpreadChanceMult, "virusSpreadChanceMult", 1.0f);
-
             Scribe_Values.Look(ref fullMapNukeStripThickRoof, "fullMapNukeStripThickRoof", true);
             Scribe_Values.Look(ref missileStrikeMusicEnabled, "missileStrikeMusicEnabled", true);
+            Scribe_Values.Look(ref disableEnemyColonyRoofCollapseAlerts, "disableEnemyColonyRoofCollapseAlerts", true);
+
+            Scribe_Values.Look(ref wpBuildingDamageMult, "wpBuildingDamageMult", 2.5f);
+            Scribe_Values.Look(ref anthraxContaminationEnabled, "anthraxContaminationEnabled", true);
 
             Scribe_Collections.Look(ref warheadEntries, "warheadEntries", LookMode.Deep);
             if (warheadEntries == null) warheadEntries = new List<WarheadSettingEntry>();
@@ -92,11 +94,11 @@ namespace FBExpanded
             globalIgnoreWalls = false;
             gasDurationMult = 1.0f;
             gasLethalityMult = 1.0f;
-            virusContagionEnabled = true;
-            virusSpreadRadius = 3.8f;
-            virusSpreadChanceMult = 1.0f;
             fullMapNukeStripThickRoof = true;
             missileStrikeMusicEnabled = true;
+            disableEnemyColonyRoofCollapseAlerts = true;
+            wpBuildingDamageMult = 2.5f;
+            anthraxContaminationEnabled = true;
             if (warheadEntries != null)
             {
                 for (int i = 0; i < warheadEntries.Count; i++)
@@ -162,7 +164,7 @@ namespace FBExpanded
             List<Def> warheads = GetAllWarheads();
             int clusterWarheadCount = warheads.Count(WarheadDefScaler.IsClusterWarhead);
             float foldoutHeight = warheadFoldoutOpen ? (warheads.Count * 86f + clusterWarheadCount * 26f + 44f) : 0f;
-            Rect viewRect = new Rect(0f, 0f, inRect.width - 20f, 580f + foldoutHeight);
+            Rect viewRect = new Rect(0f, 0f, inRect.width - 20f, 700f + foldoutHeight);
 
             Widgets.BeginScrollView(inRect, ref scrollPos, viewRect);
             Listing_Standard listing = new Listing_Standard();
@@ -188,6 +190,7 @@ namespace FBExpanded
             listing.CheckboxLabeled("FBX_Settings_GlobalIgnoreWalls".Translate(), ref Settings.globalIgnoreWalls);
             listing.CheckboxLabeled("FBX_Settings_FullMapStripThickRoof".Translate(), ref Settings.fullMapNukeStripThickRoof);
             listing.CheckboxLabeled("FBX_Settings_MissileStrikeMusic".Translate(), ref Settings.missileStrikeMusicEnabled);
+            listing.CheckboxLabeled("FBX_Settings_DisableEnemyRoofCollapseAlerts".Translate(), ref Settings.disableEnemyColonyRoofCollapseAlerts);
 
             listing.GapLine();
             listing.Label("FBX_Settings_GasHeader".Translate());
@@ -197,6 +200,10 @@ namespace FBExpanded
             Settings.gasLethalityMult = DrawSlider(listing,
                 "FBX_Settings_GasLethality".Translate(Settings.gasLethalityMult.ToString("F2")).ToString(),
                 Settings.gasLethalityMult, 0.2f, 4.0f);
+            Settings.wpBuildingDamageMult = DrawSlider(listing,
+                "FBX_Settings_WP_BuildingDamage".Translate(Settings.wpBuildingDamageMult.ToString("F2")).ToString(),
+                Settings.wpBuildingDamageMult, 1.0f, 6.0f);
+            listing.CheckboxLabeled("FBX_Settings_AnthraxContamination".Translate(), ref Settings.anthraxContaminationEnabled);
 
             listing.GapLine();
             string arrow = warheadFoldoutOpen ? "▼" : "▶";
@@ -259,6 +266,13 @@ namespace FBExpanded
         {
             base.WriteSettings();
             WarheadDefScaler.ApplyAll(log: true);
+            if (Settings != null && !Settings.anthraxContaminationEnabled)
+            {
+                foreach (Map map in Find.Maps)
+                {
+                    MapComponent_AnthraxContamination.Get(map)?.ClearContamination();
+                }
+            }
         }
 
         private static float DrawSlider(Listing_Standard listing, string label, float value, float min, float max)
@@ -815,7 +829,8 @@ namespace FBExpanded
                 {
                     if (things[i] is Building b && b.def.useHitPoints && b.def.destroyable)
                     {
-                        b.TakeDamage(new DamageInfo(DamageDefOf.Burn, 4f, 0.5f, -1f, this));
+                        float wpMult = FBExpandedMod.Settings?.wpBuildingDamageMult ?? 2.5f;
+                        b.TakeDamage(new DamageInfo(DamageDefOf.Burn, 4f * Mathf.Max(0.1f, wpMult), 0.5f, -1f, this));
                     }
                 }
             }
@@ -950,6 +965,82 @@ namespace FBExpanded
         }
     }
 
+    public class HediffCompProperties_ChemGas : HediffCompProperties
+    {
+        public float initialSeverity = 0.12f;
+        public float severeSeverity = 0.72f;
+        public int onsetTicks = 7500;
+        public float fatalChance = 0.10f;
+        public int fatalExtraTicks = 12500;
+        public float recoveryPerDay = 0.35f;
+
+        public HediffCompProperties_ChemGas() { compClass = typeof(HediffComp_ChemGas); }
+    }
+
+    // 军用毒气：发病后约 3 游戏小时内推进到危重，约 10% 病例继续恶化并可能死亡，其余逐步恢复。
+    public class HediffComp_ChemGas : HediffComp_SeverityModifierBase
+    {
+        private bool rolled;
+        private bool fatal;
+        private bool peaked;
+
+        public HediffCompProperties_ChemGas Props => (HediffCompProperties_ChemGas)props;
+
+        public override void CompExposeData()
+        {
+            base.CompExposeData();
+            Scribe_Values.Look(ref rolled, "rolled", false);
+            Scribe_Values.Look(ref fatal, "fatal", false);
+            Scribe_Values.Look(ref peaked, "peaked", false);
+        }
+
+        public override void CompPostPostAdd(DamageInfo? dinfo)
+        {
+            base.CompPostPostAdd(dinfo);
+            RollFatal();
+        }
+
+        private void RollFatal()
+        {
+            if (rolled) return;
+            rolled = true;
+            fatal = Rand.Chance(Mathf.Clamp01(Props.fatalChance));
+        }
+
+        public override void CompPostTickInterval(ref float severityAdjustment, int delta)
+        {
+            if (Pawn != null && !Pawn.Dead && !fatal && parent.Severity >= Props.severeSeverity)
+            {
+                peaked = true;
+            }
+            base.CompPostTickInterval(ref severityAdjustment, delta);
+        }
+
+        public override float SeverityChangePerDay()
+        {
+            if (!rolled) RollFatal();
+            float mult = Mathf.Max(0.1f, FBExpandedMod.Settings?.gasLethalityMult ?? 1f);
+            float lethal = parent.def.lethalSeverity > 0f ? parent.def.lethalSeverity : 1f;
+            float onsetDays = Mathf.Max(0.02f, Props.onsetTicks / 60000f);
+            float onsetRate = Mathf.Max(0.05f, (Props.severeSeverity - Props.initialSeverity) / onsetDays) * mult;
+
+            if (fatal)
+            {
+                if (parent.Severity >= lethal) return 0f;
+                if (parent.Severity < Props.severeSeverity) return onsetRate;
+                float extraDays = Mathf.Max(0.02f, Props.fatalExtraTicks / 60000f);
+                return Mathf.Max(0.05f, (lethal - Props.severeSeverity) / extraDays * mult);
+            }
+
+            if (peaked || parent.Severity >= Props.severeSeverity)
+            {
+                peaked = true;
+                return -Mathf.Max(0.01f, Props.recoveryPerDay);
+            }
+            return onsetRate;
+        }
+    }
+
     // ==================== 炭疽气溶胶 / 炭疽感染与器官衰竭 ====================
     public class Thing_BioAerosolCloud : Thing
     {
@@ -990,7 +1081,7 @@ namespace FBExpanded
                 Map.flecks.CreateFleck(mist);
             }
 
-            if (ageTicks == 120)
+            if (ageTicks % 300 == 0)
             {
                 MapComponent_AnthraxContamination comp = MapComponent_AnthraxContamination.Get(Map);
                 if (comp != null)
@@ -1000,7 +1091,7 @@ namespace FBExpanded
                     {
                         Thing t = cellThings[i];
                         if (t == null || t.Destroyed) continue;
-                        if ((t is Corpse || t.def.category == ThingCategory.Item) && Rand.Chance(0.08f))
+                        if ((t is Corpse || t.def.category == ThingCategory.Item) && Rand.Chance(0.35f))
                         {
                             comp.Contaminate(t);
                         }
@@ -1034,7 +1125,7 @@ namespace FBExpanded
 
     public class Hediff_Anthrax : HediffWithComps
     {
-        public override bool Visible => Severity >= 0.25f;
+        public override bool Visible => true;
 
         public override string LabelBase => "FBX_Anthrax_Name".Translate();
 
@@ -1042,10 +1133,92 @@ namespace FBExpanded
         {
             get
             {
-                if (Severity < 0.25f) return null;
-                if (Severity < 0.55f) return "FBX_Anthrax_Stage_Onset".Translate();
-                if (Severity < 0.85f) return "FBX_Anthrax_Stage_Septic".Translate();
-                return "FBX_Anthrax_Stage_Failure".Translate();
+                string stage = Severity < 0.55f ? "FBX_Anthrax_Stage_Onset".Translate()
+                    : Severity < 0.85f ? "FBX_Anthrax_Stage_Septic".Translate()
+                    : "FBX_Anthrax_Stage_Failure".Translate();
+                int progress = Mathf.RoundToInt(Mathf.Clamp01(Severity) * 100f);
+                string text = stage + " " + progress + "%";
+                string extra = base.LabelInBrackets;
+                if (!string.IsNullOrEmpty(extra)) text += ", " + extra;
+                return text;
+            }
+        }
+
+        public override string TipStringExtra
+        {
+            get
+            {
+                string baseTip = base.TipStringExtra;
+                if (pawn == null || pawn.Dead || pawn.health == null) return baseTip;
+
+                StringBuilder sb = new StringBuilder();
+                if (!string.IsNullOrEmpty(baseTip)) sb.AppendLine(baseTip.TrimEnd());
+                int progress = Mathf.RoundToInt(Mathf.Clamp01(Severity) * 100f);
+                sb.AppendLine("FBX_Anthrax_TipProgress".Translate(progress).ToString());
+
+                float immunity = pawn.health.immunity != null ? pawn.health.immunity.GetImmunity(def) : 0f;
+                float immunityPerDay = 0f;
+                if (pawn.health.immunity != null)
+                {
+                    ImmunityRecord rec = pawn.health.immunity.GetImmunityRecord(def);
+                    if (rec != null)
+                    {
+                        try { immunityPerDay = rec.ImmunityChangePerTick(pawn, true, this) * 60000f; }
+                        catch { immunityPerDay = 0f; }
+                    }
+                }
+                if (immunity >= 0.999f)
+                {
+                    sb.AppendLine("FBX_Anthrax_TipImmune".Translate().ToString());
+                }
+                else if (immunityPerDay > 0.001f)
+                {
+                    float daysToImmune = Mathf.Max(0f, (1f - immunity) / immunityPerDay);
+                    sb.AppendLine("FBX_Anthrax_TipImmunityDays".Translate(Mathf.RoundToInt(immunity * 100f), daysToImmune.ToString("0.0")).ToString());
+                }
+                else
+                {
+                    sb.AppendLine("FBX_Anthrax_TipImmunity".Translate(Mathf.RoundToInt(immunity * 100f)).ToString());
+                }
+
+                float failureSeverity = 0.90f;
+                if (comps != null)
+                {
+                    for (int i = 0; i < comps.Count; i++)
+                    {
+                        if (comps[i] is HediffComp_Anthrax anthraxComp && anthraxComp.Props != null)
+                        {
+                            failureSeverity = anthraxComp.Props.organFailureSeverity;
+                            break;
+                        }
+                    }
+                }
+
+                if (immunity < 0.999f)
+                {
+                    float netPerDay = 0f;
+                    if (comps != null)
+                    {
+                        for (int i = 0; i < comps.Count; i++)
+                        {
+                            if (comps[i] is HediffComp_SeverityModifierBase sevComp)
+                            {
+                                try { netPerDay += sevComp.SeverityChangePerDay(); }
+                                catch { }
+                            }
+                        }
+                    }
+                    if (netPerDay > 0.001f)
+                    {
+                        float daysToDeath = Severity >= failureSeverity ? 0f : Mathf.Max(0f, (failureSeverity - Severity) / netPerDay);
+                        sb.AppendLine("FBX_Anthrax_TipDeathDays".Translate(daysToDeath.ToString("0.0")).ToString());
+                    }
+                    else
+                    {
+                        sb.AppendLine("FBX_Anthrax_TipNotProgressing".Translate().ToString());
+                    }
+                }
+                return sb.ToString().TrimEnd();
             }
         }
     }
@@ -1057,9 +1230,41 @@ namespace FBExpanded
         public override string LabelInBrackets => null;
     }
 
-    public class HediffCompProperties_Anthrax : HediffCompProperties
+    public class HediffCompProperties_AnthraxIncubation : HediffCompProperties
     {
         public float onsetSeverity = 0.25f;
+        public HediffCompProperties_AnthraxIncubation() { compClass = typeof(HediffComp_AnthraxIncubation); }
+    }
+
+    // 潜伏期只保留“未知状态”；达到发病阈值后才真正添加炭疽，避免健康面板/其他界面提前显示炭疽。
+    public class HediffComp_AnthraxIncubation : HediffComp
+    {
+        public HediffCompProperties_AnthraxIncubation Props => (HediffCompProperties_AnthraxIncubation)props;
+
+        public override void CompPostTick(ref float severityAdjustment)
+        {
+            base.CompPostTick(ref severityAdjustment);
+            Pawn pawn = Pawn;
+            if (pawn == null || pawn.Dead || pawn.RaceProps.IsMechanoid || pawn.Map == null) return;
+            if (parent.Severity < Props.onsetSeverity) return;
+            HediffDef anthrax = DefDatabase<HediffDef>.GetNamedSilentFail("FBX_Hediff_Anthrax");
+            if (anthrax == null) return;
+            float onset = Mathf.Max(0.25f, Props.onsetSeverity);
+            if (pawn.health.hediffSet.HasHediff(anthrax))
+            {
+                pawn.health.RemoveHediff(parent);
+                return;
+            }
+            Hediff existing = pawn.health.hediffSet.GetFirstHediffOfDef(parent.def);
+            if (existing != null) pawn.health.RemoveHediff(existing);
+            Hediff h = pawn.health.AddHediff(anthrax);
+            if (h != null) h.Severity = onset;
+            if (Prefs.DevMode) Log.Message($"[弹道扩展] 炭疽潜伏期结束，进入发病期：{pawn.LabelShort}。");
+        }
+    }
+
+    public class HediffCompProperties_Anthrax : HediffCompProperties
+    {
         public float organDamageStartSeverity = 0.35f;
         public int organDamageIntervalTicks = 6000;
         public float organDamageMin = 1.0f;
@@ -1088,20 +1293,16 @@ namespace FBExpanded
             Pawn pawn = Pawn;
             if (pawn == null || pawn.Dead || pawn.RaceProps.IsMechanoid || pawn.Map == null) return;
 
-            // 潜伏期隐藏炭疽本身，只显示“未知状态”；发病后移除未知状态并显示炭疽。
-            bool incubating = parent.Severity < Props.onsetSeverity;
-            HediffDef incubationDef = DefDatabase<HediffDef>.GetNamedSilentFail("FBX_Hediff_AnthraxIncubation");
-            if (incubationDef != null)
+            // 兼容旧存档：旧的潜伏期会同时挂隐藏的炭疽与“未知状态”；只保留未知状态，避免健康面板提前显示炭疽。
+            if (parent.Severity < 0.25f)
             {
-                Hediff existingIncubation = pawn.health.hediffSet.GetFirstHediffOfDef(incubationDef);
-                if (incubating && existingIncubation == null)
+                HediffDef oldIncDef = DefDatabase<HediffDef>.GetNamedSilentFail("FBX_Hediff_AnthraxIncubation");
+                Hediff oldInc = oldIncDef != null ? pawn.health.hediffSet.GetFirstHediffOfDef(oldIncDef) : null;
+                if (oldInc != null)
                 {
-                    Hediff inc = pawn.health.AddHediff(incubationDef);
-                    if (inc != null) inc.Severity = 0.20f;
-                }
-                else if (!incubating && existingIncubation != null)
-                {
-                    pawn.health.RemoveHediff(existingIncubation);
+                    if (parent.Severity > oldInc.Severity) oldInc.Severity = parent.Severity;
+                    pawn.health.RemoveHediff(parent);
+                    return;
                 }
             }
 
@@ -1130,7 +1331,7 @@ namespace FBExpanded
             float progress = Mathf.InverseLerp(Props.organDamageStartSeverity, 1f, parent.Severity);
             float damage = Rand.Range(Props.organDamageMin, Props.organDamageMax) * Mathf.Lerp(0.85f, 1.5f, progress);
             pawn.TakeDamage(new DamageInfo(DamageDefOf.Blunt, damage, 999f, -1f, pawn, organ));
-            Log.Message($"[弹道扩展] 炭疽器官损伤：{pawn.LabelShort} {organ.def.defName} -{damage:F1}（严重度 {parent.Severity:F2}）。");
+            if (Prefs.DevMode) Log.Message($"[弹道扩展] 炭疽器官损伤：{pawn.LabelShort} {organ.def.defName} -{damage:F1}（严重度 {parent.Severity:F2}）。");
 
             if (!pawn.Dead && parent.Severity >= Props.organFailureSeverity) TriggerOrganFailure(pawn);
         }
@@ -1152,9 +1353,13 @@ namespace FBExpanded
     // ==================== 炭疽污染物：物品/尸体标签、接触传播、火焚清除 ====================
     public class MapComponent_AnthraxContamination : MapComponent
     {
+        private static readonly Dictionary<Map, MapComponent_AnthraxContamination> instances = new Dictionary<Map, MapComponent_AnthraxContamination>();
         private List<Thing> contaminated = new List<Thing>();
 
-        public MapComponent_AnthraxContamination(Map map) : base(map) { }
+        public MapComponent_AnthraxContamination(Map map) : base(map)
+        {
+            if (map != null) instances[map] = this;
+        }
 
         public override void ExposeData()
         {
@@ -1164,12 +1369,22 @@ namespace FBExpanded
             {
                 if (contaminated == null) contaminated = new List<Thing>();
                 contaminated.RemoveAll(t => t == null || t.Destroyed);
+                if (map != null) instances[map] = this;
             }
         }
 
         public static MapComponent_AnthraxContamination Get(Map map)
         {
-            return map != null ? map.GetComponent<MapComponent_AnthraxContamination>() : null;
+            if (map == null) return null;
+            if (instances.TryGetValue(map, out MapComponent_AnthraxContamination comp) && comp != null) return comp;
+            comp = map.GetComponent<MapComponent_AnthraxContamination>();
+            if (comp != null) instances[map] = comp;
+            return comp;
+        }
+
+        private static bool ContaminationEnabled
+        {
+            get { return FBExpandedMod.Settings?.anthraxContaminationEnabled ?? true; }
         }
 
         public bool IsContaminated(Thing t)
@@ -1177,14 +1392,23 @@ namespace FBExpanded
             return t != null && !t.Destroyed && contaminated.Contains(t);
         }
 
+        public void ClearContamination()
+        {
+            if (contaminated.Count > 0)
+            {
+                contaminated.Clear();
+            }
+        }
+
         public bool Contaminate(Thing t)
         {
+            if (!ContaminationEnabled) return false;
             if (t == null || t.Destroyed) return false;
             if (t is Pawn) return false;
-            if (!(t is Corpse) && t.def != null && t.def.category != ThingCategory.Item) return false;
+            if (!(t is Corpse) && (t.def == null || t.def.category != ThingCategory.Item)) return false;
             if (contaminated.Contains(t)) return false;
             contaminated.Add(t);
-            Log.Message($"[弹道扩展] 已标记炭疽污染：{t.LabelShort} ({t.ThingID})。");
+            if (Prefs.DevMode) Log.Message($"[弹道扩展] 已标记炭疽污染：{t.LabelShort} ({t.ThingID})。");
             return true;
         }
 
@@ -1193,13 +1417,80 @@ namespace FBExpanded
             if (t == null) return;
             if (contaminated.Remove(t))
             {
-                Log.Message($"[弹道扩展] 炭疽污染已清除：{t.LabelShort} ({t.ThingID})。");
+                if (Prefs.DevMode) Log.Message($"[弹道扩展] 炭疽污染已清除：{t.LabelShort} ({t.ThingID})。");
             }
+        }
+
+        public void DecontaminateInRadius(IntVec3 center, float radius)
+        {
+            if (contaminated == null || contaminated.Count == 0 || map == null || !center.IsValid) return;
+            float r2 = radius * radius;
+            for (int i = contaminated.Count - 1; i >= 0; i--)
+            {
+                Thing t = contaminated[i];
+                if (t == null || t.Destroyed)
+                {
+                    contaminated.RemoveAt(i);
+                    continue;
+                }
+                if (t.MapHeld != map) continue;
+                IntVec3 pos = t.Spawned ? t.Position : t.PositionHeld;
+                if (pos.DistanceToSquared(center) <= r2)
+                {
+                    contaminated.RemoveAt(i);
+                    if (Prefs.DevMode) Log.Message($"[弹道扩展] 消毒弹道清除炭疽污染：{t.LabelShort} ({t.ThingID})。");
+                }
+            }
+        }
+
+        public int ContaminatePawnGear(Pawn pawn)
+        {
+            if (pawn == null || !ContaminationEnabled) return 0;
+            int count = 0;
+            if (pawn.equipment != null)
+            {
+                List<ThingWithComps> eqs = pawn.equipment.AllEquipmentListForReading;
+                for (int i = 0; i < eqs.Count; i++)
+                {
+                    if (Contaminate(eqs[i])) count++;
+                }
+            }
+            if (pawn.apparel != null)
+            {
+                List<Apparel> worn = pawn.apparel.WornApparel;
+                for (int i = 0; i < worn.Count; i++)
+                {
+                    if (Contaminate(worn[i])) count++;
+                }
+            }
+            if (pawn.inventory?.innerContainer != null)
+            {
+                for (int i = 0; i < pawn.inventory.innerContainer.Count; i++)
+                {
+                    if (Contaminate(pawn.inventory.innerContainer[i])) count++;
+                }
+            }
+            Thing carried = pawn.carryTracker?.CarriedThing;
+            if (carried != null && Contaminate(carried)) count++;
+            return count;
+        }
+
+        public void EnsureCorpseContaminated(Corpse corpse)
+        {
+            if (corpse == null || corpse.Destroyed || !ContaminationEnabled) return;
+            Pawn inner = corpse.InnerPawn;
+            if (inner == null || !BioChemHelper.IsAnthraxInfected(inner)) return;
+            Contaminate(corpse);
         }
 
         public override void MapComponentTick()
         {
             base.MapComponentTick();
+            if (!ContaminationEnabled)
+            {
+                if (contaminated.Count > 0) contaminated.Clear();
+                return;
+            }
             int ticks = Find.TickManager?.TicksGame ?? 0;
             if (ticks % 120 != 0) return;
 
@@ -1224,7 +1515,8 @@ namespace FBExpanded
                 if (p == null || p.Dead || p.RaceProps.IsMechanoid) continue;
 
                 Thing carried = p.carryTracker?.CarriedThing;
-                if (IsContaminated(carried)) ExposePawn(p, carried);
+                if (carried is Corpse carriedCorpse) EnsureCorpseContaminated(carriedCorpse);
+                if (carried != null && IsContaminated(carried)) ExposePawn(p, carried);
 
                 if (p.inventory?.innerContainer != null)
                 {
@@ -1242,17 +1534,16 @@ namespace FBExpanded
 
             if (ticks % 600 == 0)
             {
-                List<Thing> all = map.listerThings.AllThings;
-                for (int i = 0; i < all.Count; i++)
+                List<Thing> all = map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse);
+                for (int i = all.Count - 1; i >= 0; i--)
                 {
                     if (!(all[i] is Corpse corpse)) continue;
                     Pawn inner = corpse.InnerPawn;
                     if (inner == null || corpse.Destroyed) continue;
-                    HediffDef anthrax = DefDatabase<HediffDef>.GetNamedSilentFail("FBX_Hediff_Anthrax");
-                    HediffDef of = DefDatabase<HediffDef>.GetNamedSilentFail("FBX_Hediff_OrganFailure");
-                    bool infected = (anthrax != null && inner.health != null && inner.health.hediffSet.HasHediff(anthrax))
-                                 || (of != null && inner.health != null && inner.health.hediffSet.HasHediff(of));
-                    if (infected && !IsContaminated(corpse)) Contaminate(corpse);
+                    if (BioChemHelper.IsAnthraxInfected(inner))
+                    {
+                        EnsureCorpseContaminated(corpse);
+                    }
                 }
             }
         }
@@ -1268,15 +1559,17 @@ namespace FBExpanded
             return false;
         }
 
-        private void ExposePawn(Pawn p, Thing source)
+        public void ExposePawn(Pawn p, Thing source)
         {
+            if (!ContaminationEnabled) return;
             if (p == null || p.Dead || p.RaceProps.IsMechanoid || p.health?.hediffSet == null) return;
-            HediffDef anthrax = DefDatabase<HediffDef>.GetNamedSilentFail("FBX_Hediff_Anthrax");
-            if (anthrax == null || p.health.hediffSet.HasHediff(anthrax)) return;
+            if (BioChemHelper.IsAnthraxInfected(p)) return;
 
             float resist = BioChemHelper.GetGasProtection(p);
             if (resist >= 0.99f) return;
-            if (!Rand.Chance(Mathf.Clamp01(0.65f * (1f - resist)))) return;
+            // 搬运感染尸体几乎必然暴露；普通污染物品也大幅提高接触感染概率。
+            float baseChance = source is Corpse ? 1f : 0.9f;
+            if (!Rand.Chance(Mathf.Clamp01(baseChance * (1f - resist)))) return;
 
             BioChemHelper.TryInfectAnthrax(p);
             if (!p.Dead)
@@ -1378,45 +1671,114 @@ namespace FBExpanded
 
         public static bool HasAnthrax(Pawn p)
         {
-            if (p?.health?.hediffSet == null || p.Dead) return false;
+            if (p?.health?.hediffSet == null) return false;
             HediffDef anthrax = DefDatabase<HediffDef>.GetNamedSilentFail("FBX_Hediff_Anthrax");
-            return anthrax != null && p.health.hediffSet.HasHediff(anthrax);
+            if (anthrax != null && p.health.hediffSet.HasHediff(anthrax)) return true;
+            HediffDef inc = DefDatabase<HediffDef>.GetNamedSilentFail("FBX_Hediff_AnthraxIncubation");
+            return inc != null && p.health.hediffSet.HasHediff(inc);
+        }
+
+        public static bool IsAnthraxInfected(Pawn p)
+        {
+            if (p?.health?.hediffSet == null) return false;
+            HediffDef anthrax = DefDatabase<HediffDef>.GetNamedSilentFail("FBX_Hediff_Anthrax");
+            if (anthrax != null && p.health.hediffSet.HasHediff(anthrax)) return true;
+            HediffDef inc = DefDatabase<HediffDef>.GetNamedSilentFail("FBX_Hediff_AnthraxIncubation");
+            if (inc != null && p.health.hediffSet.HasHediff(inc)) return true;
+            HediffDef of = DefDatabase<HediffDef>.GetNamedSilentFail("FBX_Hediff_OrganFailure");
+            return of != null && p.health.hediffSet.HasHediff(of);
         }
 
         public static void TryInfectAnthrax(Pawn p)
         {
             if (p?.health?.hediffSet == null || p.Dead || p.RaceProps.IsMechanoid) return;
             HediffDef anthrax = DefDatabase<HediffDef>.GetNamedSilentFail("FBX_Hediff_Anthrax");
-            if (anthrax == null) return;
-            Hediff h = p.health.hediffSet.GetFirstHediffOfDef(anthrax);
-            if (h == null)
-            {
-                h = p.health.AddHediff(anthrax);
-                if (h != null) h.Severity = 0.05f;
-            }
             HediffDef incubation = DefDatabase<HediffDef>.GetNamedSilentFail("FBX_Hediff_AnthraxIncubation");
-            if (h != null && h.Severity < 0.25f && incubation != null && !p.health.hediffSet.HasHediff(incubation))
-            {
-                Hediff inc = p.health.AddHediff(incubation);
-                if (inc != null) inc.Severity = 0.20f;
-            }
+            if (anthrax == null || incubation == null) return;
+            if (p.health.hediffSet.HasHediff(anthrax) || p.health.hediffSet.HasHediff(incubation)) return;
+            Hediff inc = p.health.AddHediff(incubation);
+            if (inc != null) inc.Severity = 0.05f;
+            // 仅在感染发生当下污染其现有装备；之后新刷出的装备不会自动被污染。
+            MapComponent_AnthraxContamination.Get(p.MapHeld)?.ContaminatePawnGear(p);
         }
 
         public static void AddAnthraxExposure(Pawn p, float addSeverity)
         {
             if (p?.health?.hediffSet == null || p.Dead || p.RaceProps.IsMechanoid || addSeverity <= 0f) return;
             HediffDef anthrax = DefDatabase<HediffDef>.GetNamedSilentFail("FBX_Hediff_Anthrax");
-            if (anthrax == null) return;
+            HediffDef incubation = DefDatabase<HediffDef>.GetNamedSilentFail("FBX_Hediff_AnthraxIncubation");
+            if (anthrax == null || incubation == null) return;
             Hediff h = p.health.hediffSet.GetFirstHediffOfDef(anthrax);
-            if (h == null)
-            {
-                TryInfectAnthrax(p);
-                h = p.health.hediffSet.GetFirstHediffOfDef(anthrax);
-            }
             if (h != null)
             {
                 h.Severity = Mathf.Min(1.0f, h.Severity + addSeverity);
+                return;
             }
+            Hediff inc = p.health.hediffSet.GetFirstHediffOfDef(incubation);
+            if (inc == null)
+            {
+                TryInfectAnthrax(p);
+                inc = p.health.hediffSet.GetFirstHediffOfDef(incubation);
+            }
+            if (inc != null)
+            {
+                inc.Severity = Mathf.Min(1.0f, inc.Severity + addSeverity);
+            }
+        }
+
+        public static void DecontaminateArea(IntVec3 center, Map map, float radius)
+        {
+            if (map == null || !center.IsValid || radius <= 0f) return;
+            float safeRadius = Mathf.Min(radius, FBXRadial.MaxExplosionRadius);
+            float r2 = safeRadius * safeRadius;
+            MapComponent_AnthraxContamination comp = MapComponent_AnthraxContamination.Get(map);
+            if (comp != null) comp.DecontaminateInRadius(center, safeRadius);
+
+            int corpsesCleaned = 0;
+            int hediffsRemoved = 0;
+            List<Thing> all = map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse);
+            for (int i = all.Count - 1; i >= 0; i--)
+            {
+                if (!(all[i] is Corpse corpse) || corpse.Destroyed || !corpse.Spawned) continue;
+                if (corpse.Position.DistanceToSquared(center) > r2) continue;
+                Pawn inner = corpse.InnerPawn;
+                if (inner == null || !inner.Dead || inner.health?.hediffSet?.hediffs == null) continue;
+                int removed = RemoveDeadDiseases(inner);
+                if (removed > 0)
+                {
+                    corpsesCleaned++;
+                    hediffsRemoved += removed;
+                }
+            }
+            Log.Message($"[弹道扩展] 消毒弹头命中 {center}（半径 {safeRadius:F1}）：已清除区域污染标签，处理尸体 {corpsesCleaned} 具，移除死亡症状 {hediffsRemoved} 项。");
+        }
+
+        public static int RemoveDeadDiseases(Pawn deadPawn)
+        {
+            if (deadPawn?.health?.hediffSet?.hediffs == null || !deadPawn.Dead) return 0;
+            List<Hediff> hediffs = deadPawn.health.hediffSet.hediffs;
+            int removed = 0;
+            for (int i = hediffs.Count - 1; i >= 0; i--)
+            {
+                Hediff h = hediffs[i];
+                if (!IsDecontaminableDisease(h)) continue;
+                hediffs.RemoveAt(i);
+                removed++;
+            }
+            if (removed > 0) deadPawn.health.hediffSet.DirtyCache();
+            return removed;
+        }
+
+        private static bool IsDecontaminableDisease(Hediff h)
+        {
+            if (h?.def == null) return false;
+            string defName = h.def.defName;
+            if (defName == "FBX_Hediff_Anthrax" || defName == "FBX_Hediff_AnthraxIncubation" || defName == "FBX_Hediff_OrganFailure") return true;
+            if (defName == "FoodPoisoning" || defName == "LungRotExposure" || defName == "ScariaInfection") return true;
+            if (h is Hediff_Injury || h is Hediff_MissingPart || h is Hediff_Addiction) return false;
+            if (h.def.HasComp(typeof(HediffComp_Immunizable))) return true;
+            if (h.def.HasComp(typeof(HediffComp_Discoverable))) return true;
+            return false;
         }
 
         public static void TryInfectPawn(Pawn p)
@@ -1585,44 +1947,183 @@ namespace FBExpanded
             "FBX_Song_DarkCityBeats"
         };
 
-        private static int lastIndex = -1;
-        private static float lastPlayTime = -9999f;
+        // 敌方装填/重新瞄准造成的短暂空档不会立刻把音乐切回原版进攻音乐。
+        private const float HoldSeconds = 120f;
+        private const float RefreshInterval = 0.15f;
 
-        public static bool PlayMissileStrikeMusic()
+        private static int lastIndex = -1;
+        private static float lastThreatTime = -9999f;
+        private static float lastForceTime = -9999f;
+        private static float lastCheckTime = -9999f;
+        private static bool warnedError;
+
+        private static bool reflectionReady;
+        private static PropertyInfo networkCurrentProp;
+        private static PropertyInfo networkTracksProp;
+        private static MethodInfo targetFactionMethod;
+        private static PropertyInfo mapDefWavesProp;
+        private static FieldInfo waveDefenderField;
+        private static FieldInfo waveTargetsField;
+
+        private static bool MusicEnabled => FBExpandedMod.Settings?.missileStrikeMusicEnabled ?? true;
+
+        private static bool IsOurSong(SongDef song)
         {
-            FBXSettings settings = FBExpandedMod.Settings;
-            if (settings == null || !settings.missileStrikeMusicEnabled) return false;
+            return song != null && !string.IsNullOrEmpty(song.defName) && song.defName.StartsWith("FBX_Song_");
+        }
+
+        // 敌方导弹发射/进入来袭状态时调用；真正的循环与压制原版音乐由 Tick 驱动。
+        public static void NotifyIncomingMissileThreat()
+        {
+            if (!MusicEnabled) return;
+            lastThreatTime = Time.time;
+        }
+
+        private static void EnsureReflection()
+        {
+            if (reflectionReady) return;
+            reflectionReady = true;
             try
             {
-                MusicManagerPlay mm = Find.MusicManagerPlay;
-                if (mm == null) return false;
-                if (mm.IsPlaying && mm.CurrentSong != null && mm.CurrentSong.defName.StartsWith("FBX_Song_")) return false;
-                if (Time.time - lastPlayTime < 90f) return false;
-
-                SongDef chosen = null;
-                for (int attempt = 0; attempt < SongDefNames.Length; attempt++)
+                Type networkType = AccessTools.TypeByName("Fortified.WorldComponent_AirDefenseNetwork");
+                if (networkType != null)
                 {
-                    int idx = Rand.Range(0, SongDefNames.Length);
-                    if (SongDefNames.Length > 1 && idx == lastIndex) continue;
-                    SongDef def = DefDatabase<SongDef>.GetNamedSilentFail(SongDefNames[idx]);
-                    if (def != null && def.clip != null)
-                    {
-                        chosen = def;
-                        lastIndex = idx;
-                        break;
-                    }
+                    networkCurrentProp = AccessTools.Property(networkType, "Current");
+                    networkTracksProp = AccessTools.Property(networkType, "MissileTracks");
+                    targetFactionMethod = AccessTools.Method(networkType, "TargetFaction");
                 }
-                if (chosen == null || chosen.clip == null) return false;
+                Type mapAdType = AccessTools.TypeByName("Fortified.MapComponent_AirDefense");
+                Type waveType = AccessTools.TypeByName("Fortified.AirDefenseWave");
+                if (mapAdType != null && waveType != null)
+                {
+                    mapDefWavesProp = AccessTools.Property(mapAdType, "Waves");
+                    waveDefenderField = AccessTools.Field(waveType, "defenderFaction");
+                    waveTargetsField = AccessTools.Field(waveType, "targets");
+                }
+            }
+            catch
+            {
+            }
+        }
 
-                mm.ForcePlaySong(chosen, false);
-                lastPlayTime = Time.time;
-                Log.Message($"[弹道扩展] 导弹袭击事件音乐：{chosen.defName}（{chosen.clip.length:F0}s）。");
+        private static bool WorldIncomingActive()
+        {
+            EnsureReflection();
+            if (networkCurrentProp == null || networkTracksProp == null || targetFactionMethod == null) return false;
+            object network = networkCurrentProp.GetValue(null);
+            if (network == null) return false;
+            if (!(networkTracksProp.GetValue(network) is IEnumerable tracks)) return false;
+            foreach (object t in tracks)
+            {
+                if (t == null) continue;
+                if (t is WorldObject wo && wo.Destroyed) continue;
+                Faction target = null;
+                try { target = targetFactionMethod.Invoke(null, new object[] { t }) as Faction; }
+                catch { target = null; }
+                if (target == null || !target.IsPlayer) continue;
+                Faction attacker = (t as WorldObject)?.Faction;
+                if (attacker != null && attacker.IsPlayer) continue;
                 return true;
+            }
+            return false;
+        }
+
+        private static bool MapIncomingActive()
+        {
+            EnsureReflection();
+            if (mapDefWavesProp == null) return false;
+            List<Map> maps = Find.Maps;
+            if (maps == null) return false;
+            Type mapAdType = mapDefWavesProp.DeclaringType;
+            for (int m = 0; m < maps.Count; m++)
+            {
+                Map map = maps[m];
+                if (map == null || !map.IsPlayerHome) continue;
+                MapComponent comp = map.GetComponent(mapAdType);
+                if (comp == null) continue;
+                if (!(mapDefWavesProp.GetValue(comp) is IEnumerable waves)) continue;
+                foreach (object wave in waves)
+                {
+                    if (wave == null) continue;
+                    Faction defender = waveDefenderField?.GetValue(wave) as Faction;
+                    if (defender == null || !defender.IsPlayer) continue;
+                    if (waveTargetsField?.GetValue(wave) is ICollection targets && targets.Count > 0) return true;
+                }
+            }
+            return false;
+        }
+
+        private static SongDef PickSong()
+        {
+            int len = SongDefNames.Length;
+            for (int attempt = 0; attempt < len * 2; attempt++)
+            {
+                int idx = Rand.Range(0, len);
+                if (len > 1 && idx == lastIndex) continue;
+                SongDef def = DefDatabase<SongDef>.GetNamedSilentFail(SongDefNames[idx]);
+                if (def != null && def.clip != null)
+                {
+                    lastIndex = idx;
+                    return def;
+                }
+            }
+            for (int i = 0; i < len; i++)
+            {
+                if (len > 1 && i == lastIndex) continue;
+                SongDef def = DefDatabase<SongDef>.GetNamedSilentFail(SongDefNames[i]);
+                if (def != null && def.clip != null)
+                {
+                    lastIndex = i;
+                    return def;
+                }
+            }
+            return null;
+        }
+
+        private static void ForcePlayNext(MusicManagerPlay mm)
+        {
+            SongDef chosen = PickSong();
+            if (chosen == null || chosen.clip == null) return;
+            mm.ForcePlaySong(chosen, false);
+            lastForceTime = Time.time;
+            Log.Message($"[弹道扩展] 来袭导弹警报音乐：{chosen.defName}（{chosen.clip.length:F0}s）。");
+        }
+
+        public static void Tick()
+        {
+            try
+            {
+                if (!MusicEnabled)
+                {
+                    lastThreatTime = -9999f;
+                    return;
+                }
+                if (Current.ProgramState != ProgramState.Playing || Find.TickManager == null || Find.MusicManagerPlay == null)
+                {
+                    lastThreatTime = -9999f;
+                    return;
+                }
+                if (Time.time - lastCheckTime < RefreshInterval) return;
+                lastCheckTime = Time.time;
+
+                if (WorldIncomingActive() || MapIncomingActive())
+                {
+                    lastThreatTime = Time.time;
+                }
+                if (Time.time - lastThreatTime > HoldSeconds) return;
+
+                MusicManagerPlay mm = Find.MusicManagerPlay;
+                if (mm.IsPlaying && IsOurSong(mm.CurrentSong)) return;
+                if (Time.time - lastForceTime < 0.35f) return;
+                ForcePlayNext(mm);
             }
             catch (Exception ex)
             {
-                Log.Warning("[弹道扩展] 导弹袭击音乐播放失败：" + ex);
-                return false;
+                if (!warnedError)
+                {
+                    warnedError = true;
+                    Log.Warning("[弹道扩展] 来袭导弹警报音乐更新异常：" + ex);
+                }
             }
         }
     }
@@ -1643,6 +2144,15 @@ namespace FBExpanded
             public string warheadDef;
             public string previousActiveWarhead;
         }
+
+        public sealed class KillGearState
+        {
+            public Pawn pawn;
+            public List<Thing> gear;
+        }
+
+        private static FieldInfo roofResolverMapField;
+        private static FieldInfo fogGridMapField;
 
         [ThreadStatic]
         private static int ignoreWallsDepth;
@@ -1665,6 +2175,7 @@ namespace FBExpanded
             int wallHooks = 0;
             int uiHooks = 0;
             int musicHooks = 0;
+            int sanitationHooks = 0;
 
             Type doStageType = AccessTools.TypeByName("Fortified.StagedDetonationUtility");
             MethodInfo doStageMethod = doStageType != null ? AccessTools.Method(doStageType, "DoStage") : null;
@@ -1736,6 +2247,23 @@ namespace FBExpanded
                 musicHooks++;
             }
 
+            Type incomingUtilType = AccessTools.TypeByName("Fortified.IncomingMissileUtility");
+            MethodInfo incomingMake = incomingUtilType != null ? AccessTools.Method(incomingUtilType, "Make") : null;
+            if (incomingMake != null)
+            {
+                harmony.Patch(incomingMake,
+                    postfix: new HarmonyMethod(typeof(FBXHarmonyInit), nameof(IncomingMissileCreated_Postfix)));
+                musicHooks++;
+            }
+
+            MethodInfo musicUpdate = AccessTools.Method(typeof(MusicManagerPlay), "MusicUpdate");
+            if (musicUpdate != null)
+            {
+                harmony.Patch(musicUpdate,
+                    postfix: new HarmonyMethod(typeof(FBXHarmonyInit), nameof(MusicUpdate_Postfix)));
+                musicHooks++;
+            }
+
             Type itabType = AccessTools.TypeByName("Fortified.ITab_MissileAssembly");
             MethodInfo fillTab = itabType != null ? AccessTools.Method(itabType, "FillTab") : null;
             if (fillTab != null)
@@ -1765,7 +2293,76 @@ namespace FBExpanded
                 }
             }
 
-            Log.Message($"[弹道扩展] v6 初始化完成：DoStage钩子={doStageHooks}，穿墙钩子={wallHooks}，ITab钩子={uiHooks}，音乐钩子={musicHooks}，弹头映射数={WarheadDefScaler.EffectToDefName.Count}。");
+            // 炭疽污染标签：物品/尸体标签追加“被炭疽污染”。
+            MethodInfo thingLabel = AccessTools.PropertyGetter(typeof(Thing), "LabelNoCount");
+            if (thingLabel != null)
+            {
+                harmony.Patch(thingLabel,
+                    postfix: new HarmonyMethod(typeof(FBXHarmonyInit), nameof(ContaminatedLabel_Postfix)));
+                uiHooks++;
+            }
+            MethodInfo compsLabel = AccessTools.PropertyGetter(typeof(ThingWithComps), "LabelNoCount");
+            if (compsLabel != null)
+            {
+                harmony.Patch(compsLabel,
+                    postfix: new HarmonyMethod(typeof(FBXHarmonyInit), nameof(ContaminatedLabel_Postfix)));
+                uiHooks++;
+            }
+            MethodInfo corpseLabel = AccessTools.PropertyGetter(typeof(Corpse), "LabelNoCount");
+            if (corpseLabel != null)
+            {
+                harmony.Patch(corpseLabel,
+                    postfix: new HarmonyMethod(typeof(FBXHarmonyInit), nameof(ContaminatedLabel_Postfix)));
+                uiHooks++;
+            }
+
+            // 炭疽：死亡时污染其武器/装备，搬运污染尸体/物品时立即判定接触暴露。
+            MethodInfo pawnKill = AccessTools.Method(typeof(Pawn), "Kill", new[] { typeof(DamageInfo?), typeof(Hediff) });
+            if (pawnKill != null)
+            {
+                harmony.Patch(pawnKill,
+                    prefix: new HarmonyMethod(typeof(FBXHarmonyInit), nameof(PawnKill_Prefix)),
+                    postfix: new HarmonyMethod(typeof(FBXHarmonyInit), nameof(PawnKill_Postfix)));
+                sanitationHooks++;
+            }
+
+            Type carryType = typeof(Pawn_CarryTracker);
+            MethodInfo carrySingle = AccessTools.Method(carryType, "TryStartCarry", new[] { typeof(Thing) });
+            if (carrySingle != null)
+            {
+                harmony.Patch(carrySingle,
+                    postfix: new HarmonyMethod(typeof(FBXHarmonyInit), nameof(CarryTracker_TryStartCarry_Postfix)));
+                sanitationHooks++;
+            }
+            MethodInfo carryStack = AccessTools.Method(carryType, "TryStartCarry", new[] { typeof(Thing), typeof(int), typeof(bool) });
+            if (carryStack != null)
+            {
+                harmony.Patch(carryStack,
+                    postfix: new HarmonyMethod(typeof(FBXHarmonyInit), nameof(CarryTracker_TryStartCarry_Postfix)));
+                sanitationHooks++;
+            }
+
+            // 敌方殖民地屋顶塌方：仍执行坍塌逻辑，仅屏蔽刷屏的提示/信件。
+            MethodInfo roofCollapse = AccessTools.Method(typeof(RoofCollapseBufferResolver), "CollapseRoofsMarkedToCollapse");
+            if (roofCollapse != null)
+            {
+                roofResolverMapField = AccessTools.Field(typeof(RoofCollapseBufferResolver), "map");
+                harmony.Patch(roofCollapse,
+                    prefix: new HarmonyMethod(typeof(FBXHarmonyInit), nameof(RoofCollapse_Prefix)));
+                sanitationHooks++;
+            }
+
+            // 敌方殖民地建筑被摧毁时，“发现区域”信件与屋顶塌方提示同样只对非玩家殖民地屏蔽。
+            MethodInfo areaRevealed = AccessTools.Method(typeof(FogGrid), "NotifyAreaRevealed");
+            if (areaRevealed != null)
+            {
+                fogGridMapField = AccessTools.Field(typeof(FogGrid), "map");
+                harmony.Patch(areaRevealed,
+                    prefix: new HarmonyMethod(typeof(FBXHarmonyInit), nameof(AreaRevealed_Prefix)));
+                sanitationHooks++;
+            }
+
+            Log.Message($"[弹道扩展] v9 初始化完成：DoStage钩子={doStageHooks}，穿墙钩子={wallHooks}，ITab/UI钩子={uiHooks}，音乐钩子={musicHooks}，卫生/提示钩子={sanitationHooks}，弹头映射数={WarheadDefScaler.EffectToDefName.Count}。");
         }
 
         private static bool IsManagedMarker(string marker)
@@ -1773,7 +2370,8 @@ namespace FBExpanded
             return marker == "FBX_ChemGasCloud"
                 || marker == "FBX_BioAerosolCloud"
                 || marker == "FBX_NukeWeatherTrigger"
-                || marker == "FBX_NukeTacticalTrigger";
+                || marker == "FBX_NukeTacticalTrigger"
+                || marker == "FBX_DeconTrigger";
         }
 
         public static void DoStage_Prefix(object[] __args, out StagePatchState __state)
@@ -1844,6 +2442,7 @@ namespace FBExpanded
             {
                 case "FBX_Warhead_ChemGas": return "FBX_ChemGasCloud";
                 case "FBX_Warhead_BioVirus": return "FBX_BioAerosolCloud";
+                case "FBX_Warhead_Decon": return "FBX_DeconTrigger";
                 case "FBX_Warhead_Nuclear_FullMap": return "FBX_NukeWeatherTrigger";
                 case "FBX_Warhead_Nuclear_Tactical":
                     {
@@ -1874,6 +2473,9 @@ namespace FBExpanded
                         break;
                     case "FBX_BioAerosolCloud":
                         BioChemHelper.SpawnCloudInRadius(__state.center, __state.map, radius, "FBX_BioAerosolCloud", 0.80f);
+                        break;
+                    case "FBX_DeconTrigger":
+                        BioChemHelper.DecontaminateArea(__state.center, __state.map, radius);
                         break;
                     case "FBX_NukeWeatherTrigger":
                         SpawnNukeTrigger("FBX_NukeWeatherTrigger", __state.center, __state.map, __state.warheadDef);
@@ -1985,17 +2587,209 @@ namespace FBExpanded
 
         public static void ThingInspectString_Postfix(Thing __instance, ref string __result)
         {
-            if (__instance == null || __instance.Destroyed || __instance.Map == null) return;
-            MapComponent_AnthraxContamination comp = MapComponent_AnthraxContamination.Get(__instance.Map);
+            if (__instance == null || __instance.Destroyed) return;
+            Map map = __instance.MapHeld;
+            if (map == null) return;
+            MapComponent_AnthraxContamination comp = MapComponent_AnthraxContamination.Get(map);
             if (comp == null || !comp.IsContaminated(__instance)) return;
             string tag = "FBX_Anthrax_ContaminatedTag".Translate().ToString();
             __result = string.IsNullOrEmpty(__result) ? tag : __result + "\n" + tag;
         }
 
+        public static void ContaminatedLabel_Postfix(Thing __instance, ref string __result)
+        {
+            try
+            {
+                if (__instance == null || __instance.Destroyed || string.IsNullOrEmpty(__result)) return;
+                if (!(__instance is Corpse) && (__instance.def == null || __instance.def.category != ThingCategory.Item)) return;
+                Map map = __instance.MapHeld;
+                if (map == null) return;
+                MapComponent_AnthraxContamination comp = MapComponent_AnthraxContamination.Get(map);
+                if (comp == null || !comp.IsContaminated(__instance)) return;
+                string tag = "FBX_Anthrax_ContaminatedTag".Translate().ToString();
+                if (__result.IndexOf(tag, StringComparison.Ordinal) < 0)
+                {
+                    __result = __result + " (" + tag + ")";
+                }
+            }
+            catch
+            {
+            }
+        }
+
         public static void IncomingMissileArrived_Postfix(Map map)
         {
             if (map == null || !map.IsPlayerHome) return;
-            FBXMusic.PlayMissileStrikeMusic();
+            FBXMusic.NotifyIncomingMissileThreat();
+        }
+
+        public static void IncomingMissileCreated_Postfix(object __result, object[] __args)
+        {
+            try
+            {
+                if (__result == null) return;
+                WorldObject wo = __result as WorldObject;
+                if (wo == null) return;
+                if (wo.Faction != null && wo.Faction == Faction.OfPlayer) return;
+
+                MapParent target = __args != null && __args.Length > 6 ? __args[6] as MapParent : null;
+                bool targetsPlayer = target != null && target.Faction != null && target.Faction.IsPlayer;
+                if (!targetsPlayer && target == null && __args != null && __args.Length > 1 && __args[1] is PlanetTile tile)
+                {
+                    MapParent tileParent = Find.WorldObjects.MapParentAt(tile);
+                    targetsPlayer = tileParent != null && tileParent.Faction != null && tileParent.Faction.IsPlayer;
+                }
+                if (targetsPlayer)
+                {
+                    FBXMusic.NotifyIncomingMissileThreat();
+                }
+            }
+            catch
+            {
+            }
+        }
+
+        public static void MusicUpdate_Postfix()
+        {
+            FBXMusic.Tick();
+        }
+
+        public static void PawnKill_Prefix(Pawn __instance, out KillGearState __state)
+        {
+            __state = null;
+            try
+            {
+                if (__instance == null || !BioChemHelper.IsAnthraxInfected(__instance)) return;
+                FBXSettings settings = FBExpandedMod.Settings;
+                if (settings != null && !settings.anthraxContaminationEnabled) return;
+
+                KillGearState state = new KillGearState { pawn = __instance, gear = new List<Thing>() };
+                if (__instance.equipment != null)
+                {
+                    List<ThingWithComps> eqs = __instance.equipment.AllEquipmentListForReading;
+                    for (int i = 0; i < eqs.Count; i++) state.gear.Add(eqs[i]);
+                }
+                if (__instance.apparel != null)
+                {
+                    List<Apparel> worn = __instance.apparel.WornApparel;
+                    for (int i = 0; i < worn.Count; i++) state.gear.Add(worn[i]);
+                }
+                if (__instance.inventory?.innerContainer != null)
+                {
+                    for (int i = 0; i < __instance.inventory.innerContainer.Count; i++)
+                    {
+                        state.gear.Add(__instance.inventory.innerContainer[i]);
+                    }
+                }
+                Thing carried = __instance.carryTracker?.CarriedThing;
+                if (carried != null) state.gear.Add(carried);
+                __state = state;
+            }
+            catch (Exception ex)
+            {
+                Log.Warning("[弹道扩展] 炭疽死亡污染前缀异常：" + ex);
+            }
+        }
+
+        public static void PawnKill_Postfix(KillGearState __state)
+        {
+            if (__state == null || __state.pawn == null) return;
+            try
+            {
+                Pawn pawn = __state.pawn;
+                Corpse corpse = pawn.Corpse;
+                Map map = corpse?.MapHeld ?? pawn.MapHeld;
+                MapComponent_AnthraxContamination comp = MapComponent_AnthraxContamination.Get(map);
+                if (comp == null) return;
+
+                if (corpse != null) comp.Contaminate(corpse);
+                if (__state.gear != null)
+                {
+                    for (int i = 0; i < __state.gear.Count; i++)
+                    {
+                        Thing t = __state.gear[i];
+                        if (t != null && !t.Destroyed) comp.Contaminate(t);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Warning("[弹道扩展] 炭疽死亡污染后缀异常：" + ex);
+            }
+        }
+
+        public static void CarryTracker_TryStartCarry_Postfix(Pawn_CarryTracker __instance, Thing item)
+        {
+            try
+            {
+                Pawn p = __instance?.pawn;
+                if (p == null || p.Dead) return;
+                FBXSettings settings = FBExpandedMod.Settings;
+                if (settings != null && !settings.anthraxContaminationEnabled) return;
+                Thing carried = __instance.CarriedThing;
+                if (carried == null) return;
+                Map map = p.MapHeld;
+                if (map == null) return;
+                MapComponent_AnthraxContamination comp = MapComponent_AnthraxContamination.Get(map);
+                if (comp == null) return;
+
+                if (item is Corpse srcCorpse) comp.EnsureCorpseContaminated(srcCorpse);
+                if (carried is Corpse dstCorpse) comp.EnsureCorpseContaminated(dstCorpse);
+                if (item != null && item != carried && comp.IsContaminated(item) && !comp.IsContaminated(carried))
+                {
+                    comp.Contaminate(carried);
+                }
+                if (comp.IsContaminated(carried))
+                {
+                    comp.ExposePawn(p, carried);
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Warning("[弹道扩展] 炭疽搬运接触判定异常：" + ex);
+            }
+        }
+
+        public static bool RoofCollapse_Prefix(RoofCollapseBufferResolver __instance)
+        {
+            try
+            {
+                if (!(FBExpandedMod.Settings?.disableEnemyColonyRoofCollapseAlerts ?? true)) return true;
+                if (__instance == null || roofResolverMapField == null) return true;
+                Map map = roofResolverMapField.GetValue(__instance) as Map;
+                if (map == null || map.IsPlayerHome) return true;
+
+                RoofCollapseBuffer buffer = map.roofCollapseBuffer;
+                if (buffer == null || buffer.CellsMarkedToCollapse == null || buffer.CellsMarkedToCollapse.Count == 0)
+                {
+                    return false;
+                }
+                RoofCollapserImmediate.DropRoofInCells(buffer.CellsMarkedToCollapse, map);
+                buffer.Clear();
+                return false;
+            }
+            catch (Exception ex)
+            {
+                Log.Warning("[弹道扩展] 屋顶塌方提示屏蔽异常：" + ex);
+                return true;
+            }
+        }
+
+        public static bool AreaRevealed_Prefix(FogGrid __instance)
+        {
+            try
+            {
+                if (!(FBExpandedMod.Settings?.disableEnemyColonyRoofCollapseAlerts ?? true)) return true;
+                if (__instance == null || fogGridMapField == null) return true;
+                Map map = fogGridMapField.GetValue(__instance) as Map;
+                if (map == null || map.IsPlayerHome) return true;
+                return false;
+            }
+            catch (Exception ex)
+            {
+                Log.Warning("[弹道扩展] 发现区域提示屏蔽异常：" + ex);
+                return true;
+            }
         }
 
         public static void AssemblyTab_Prefix(out int __state)

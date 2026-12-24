@@ -9,11 +9,14 @@
   <FBX_Settings_GlobalClusterCount>子弹药数量倍率（所有子母弹头）：{0}x</FBX_Settings_GlobalClusterCount>
   <FBX_Settings_GlobalIgnoreWalls>全局强制无视墙体爆炸</FBX_Settings_GlobalIgnoreWalls>
   <FBX_Settings_FullMapStripThickRoof>战略核弹同时掀翻厚岩顶</FBX_Settings_FullMapStripThickRoof>
-  <FBX_Settings_MissileStrikeMusic>导弹袭击事件播放音乐</FBX_Settings_MissileStrikeMusic>
+  <FBX_Settings_MissileStrikeMusic>来袭导弹警报播放音乐（导弹不来袭后才会恢复原版音乐）</FBX_Settings_MissileStrikeMusic>
+  <FBX_Settings_DisableEnemyRoofCollapseAlerts>关闭敌方殖民地屋顶塌方与发现区域提示</FBX_Settings_DisableEnemyRoofCollapseAlerts>
 
-  <FBX_Settings_GasHeader>【二、毒气与炭疽设置】</FBX_Settings_GasHeader>
+  <FBX_Settings_GasHeader>【二、毒气 / 白磷 / 炭疽设置】</FBX_Settings_GasHeader>
   <FBX_Settings_GasDuration>毒气/白磷烟/气溶胶持续时间倍率：{0}x</FBX_Settings_GasDuration>
   <FBX_Settings_GasLethality>毒气中毒速度倍率：{0}x</FBX_Settings_GasLethality>
+  <FBX_Settings_WP_BuildingDamage>白磷对建筑物伤害倍率：{0}x</FBX_Settings_WP_BuildingDamage>
+  <FBX_Settings_AnthraxContamination>启用炭疽沾染机制（物品/尸体污染与接触传播）</FBX_Settings_AnthraxContamination>
 
   <FBX_Settings_WarheadFoldout>{0} 【三、按弹头独立设置（共 {1} 种弹头）】</FBX_Settings_WarheadFoldout>
   <FBX_Settings_AllIgnoreOn>全部开启无视墙体</FBX_Settings_AllIgnoreOn>
@@ -31,8 +34,14 @@
   <FBX_Anthrax_Stage_Onset>发病期</FBX_Anthrax_Stage_Onset>
   <FBX_Anthrax_Stage_Septic>败血症期</FBX_Anthrax_Stage_Septic>
   <FBX_Anthrax_Stage_Failure>感染末期</FBX_Anthrax_Stage_Failure>
-  <FBX_Anthrax_ContaminatedTag>炭疽污染</FBX_Anthrax_ContaminatedTag>
+  <FBX_Anthrax_ContaminatedTag>被炭疽污染</FBX_Anthrax_ContaminatedTag>
   <FBX_Anthrax_Contact>{0} 接触了被炭疽污染的 {1}，存在感染风险。</FBX_Anthrax_Contact>
   <FBX_Anthrax_UnknownSource>未知污染源</FBX_Anthrax_UnknownSource>
+  <FBX_Anthrax_TipProgress>病程进度：{0}%</FBX_Anthrax_TipProgress>
+  <FBX_Anthrax_TipImmune>免疫力：已产生</FBX_Anthrax_TipImmune>
+  <FBX_Anthrax_TipImmunityDays>免疫力：{0}%（约 {1} 天后产生免疫）</FBX_Anthrax_TipImmunityDays>
+  <FBX_Anthrax_TipImmunity>免疫力：{0}%</FBX_Anthrax_TipImmunity>
+  <FBX_Anthrax_TipDeathDays>预计约 {0} 天后器官衰竭死亡</FBX_Anthrax_TipDeathDays>
+  <FBX_Anthrax_TipNotProgressing>病程稳定或正在恢复</FBX_Anthrax_TipNotProgressing>
 
 </LanguageData>

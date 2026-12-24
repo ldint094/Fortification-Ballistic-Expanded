@@ -31,4 +31,7 @@
   <FBX_Warhead_BioVirus.label>biological warhead</FBX_Warhead_BioVirus.label>
   <FBX_Warhead_BioVirus.description>Biological warhead. Disperses an anthrax spore aerosol. After a silent incubation period, infection causes progressive multi-organ damage and usually death from organ failure in late-stage infection; contaminated material can spread anthrax by contact.</FBX_Warhead_BioVirus.description>
 
+  <FBX_Warhead_Decon.label>decontamination warhead</FBX_Warhead_Decon.label>
+  <FBX_Warhead_Decon.description>Decontamination warhead. Removes anthrax contamination tags from the impact area and clears anthrax and other disease symptoms from dead bodies only; living pawns are unaffected.</FBX_Warhead_Decon.description>
+
 </LanguageData>

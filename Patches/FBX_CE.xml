@@ -23,7 +23,7 @@
           <value><li Class="FortifiedCE.ModExtension_CEExplosion"><armorPenetration>320</armorPenetration><fragmentScale>0.05</fragmentScale></li></value>
         </li>
         <li Class="PatchOperationAddModExtension">
-          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_Thermobaric_Light" or defName="FBX_Warhead_Thermobaric_Heavy" or defName="FBX_Warhead_EMP" or defName="FBX_Warhead_WhitePhosphorus" or defName="FBX_Warhead_ChemGas" or defName="FBX_Warhead_BioVirus"]</xpath>
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_Thermobaric_Light" or defName="FBX_Warhead_Thermobaric_Heavy" or defName="FBX_Warhead_EMP" or defName="FBX_Warhead_WhitePhosphorus" or defName="FBX_Warhead_ChemGas" or defName="FBX_Warhead_BioVirus" or defName="FBX_Warhead_Decon"]</xpath>
           <value><li Class="FortifiedCE.ModExtension_CEExplosion"><fragmentScale>0</fragmentScale></li></value>
         </li>
         <!-- CE preset materials: 81mm toxic mortar shells for chemical warhead, prometheum for white phosphorus. -->

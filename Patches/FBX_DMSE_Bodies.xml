@@ -1,5 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
+  <!-- Legacy ballistic body compatibility: only added when the LegacyBallistic body exists (DMSE or standalone Fortification - Ballistic). -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Fortified.MissileBodyDef[defName="DMSE_MissileBody_LegacyBallistic"]</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_HeavyHE"]/compatibleBodies</xpath>
+          <value><li>DMSE_MissileBody_LegacyBallistic</li></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_EMP"]/compatibleBodies</xpath>
+          <value><li>DMSE_MissileBody_LegacyBallistic</li></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_Thermobaric_Light"]/compatibleBodies</xpath>
+          <value><li>DMSE_MissileBody_LegacyBallistic</li></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_Thermobaric_Heavy"]/compatibleBodies</xpath>
+          <value><li>DMSE_MissileBody_LegacyBallistic</li></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_BunkerBuster_Heavy"]/compatibleBodies</xpath>
+          <value><li>DMSE_MissileBody_LegacyBallistic</li></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_Nuclear_Tactical"]/compatibleBodies</xpath>
+          <value><li>DMSE_MissileBody_LegacyBallistic</li></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_Nuclear_FullMap"]/compatibleBodies</xpath>
+          <value><li>DMSE_MissileBody_LegacyBallistic</li></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_WhitePhosphorus"]/compatibleBodies</xpath>
+          <value><li>DMSE_MissileBody_LegacyBallistic</li></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_ChemGas"]/compatibleBodies</xpath>
+          <value><li>DMSE_MissileBody_LegacyBallistic</li></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_BioVirus"]/compatibleBodies</xpath>
+          <value><li>DMSE_MissileBody_LegacyBallistic</li></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_Decon"]/compatibleBodies</xpath>
+          <value><li>DMSE_MissileBody_LegacyBallistic</li></value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+
   <Operation Class="PatchOperationConditional">
     <xpath>Defs/Fortified.MissileBodyDef[defName="DMSE_MissileBody_AdvancedBallistic"]</xpath>
     <match Class="PatchOperationSequence">
@@ -99,6 +152,15 @@
 
         <li Class="PatchOperationAdd">
           <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_BioVirus"]/compatibleBodies</xpath>
+          <value>
+            <li>DMSE_MissileBody_Tochka</li>
+            <li>DMSE_MissileBody_AdvancedCruise</li>
+            <li>DMSE_MissileBody_AdvancedBallistic</li>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Fortified.MissilePartDef[defName="FBX_Warhead_Decon"]/compatibleBodies</xpath>
           <value>
             <li>DMSE_MissileBody_Tochka</li>
             <li>DMSE_MissileBody_AdvancedCruise</li>

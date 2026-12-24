@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
   <name>Fortification - Ballistic 弹道学扩展</name>
-  <author>Local</author>
-  <packageId>local.fb.expanded</packageId>
+  <author>ldiot094</author>
+  <packageId>ldiot094.fb.expanded</packageId>
+  <url>https://github.com/ldint094/Fortification-Ballistic-Expanded</url>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
@@ -29,5 +30,41 @@
     <li>Aoba.Fortification.Ballistic</li>
     <li>Aoba.Fortress.Industrial.NuclearDawn</li>
   </loadAfter>
-  <description>为 Fortification - Ballistic 与 DMSE 导弹体系添加了一些新的弹头和可调整模组设置</description>
+  <description>Fortification - Ballistic 弹道扩展 (FB Expanded) — RimWorld 1.7 (Waylith / .NET 10) 导弹与弹头扩展模组。
+适用版本：RimWorld 1.7。
+前置依赖：Harmony、AOBA.Framework。
+可选联动：Fortification - Ballistic、DMSE、Combat Extended、Nuclear Dawn。
+11 款新增弹头：
+- 重型高爆 / 重型 EMP / 轻型温压 / 重型温压
+- 重型钻地 / 战术核弹 / 战略全图核弹
+- 白磷燃烧 / 军用毒气 / 炭疽生化 / 消毒洗消
+核心机制：
+- 导弹装配界面数值同步与全局/单弹头参数设置
+- 穿墙爆炸、子母弹与逐级起爆控制
+- 白磷燃烧与毒烟、毒气中毒、炭疽潜伏期/免疫/污染接触
+- 战略核弹全图分圈冲击波与核落尘/核冬天/EMP
+- 来袭导弹警报音乐循环
+- 敌方殖民地屋顶塌方与发现区域提示屏蔽
+- 消毒弹头区域清除炭疽污染与死者疾病
+关键词：导弹 / 弹头 / 战斗 / 火箭 / 白磷 / 毒气 / 炭疽 / 核弹 / Warhead / Missile / Combat / Rocket / NBC。
+源码与问题反馈：https://github.com/ldint094/Fortification-Ballistic-Expanded
+
+Fortification - Ballistic Expanded (FB Expanded) — missile and warhead add-on for RimWorld 1.7 (Waylith / .NET 10).
+Supported version: RimWorld 1.7.
+Required dependencies: Harmony, AOBA.Framework.
+Optional integration: Fortification - Ballistic, DMSE, Combat Extended, Nuclear Dawn.
+11 new warheads:
+- Heavy HE / Heavy EMP / Light Thermobaric / Heavy Thermobaric
+- Heavy Bunker Buster / Tactical Nuclear / Strategic Full-Map Nuclear
+- White Phosphorus / Chemical Gas / Anthrax Bio / Decontamination
+Core mechanics:
+- Missile assembly ITab stat sync and global/per-warhead settings
+- Wall-ignoring explosions, submunition and staged detonation controls
+- White phosphorus fire and toxic smoke, military gas, anthrax incubation/immunity/contact contamination
+- Full-map ring shockwave strategic nuclear strike with fallout, nuclear winter and EMP
+- Looping incoming missile alert music
+- Roof-collapse and area-revealed notification suppression in non-player colonies
+- Decontamination warhead clearing anthrax contamination and dead-body diseases in an area
+Keywords: Missile / Warhead / Combat / Rocket / White Phosphorus / Chemical / Anthrax / Nuclear / NBC.
+Source and feedback: https://github.com/ldint094/Fortification-Ballistic-Expanded</description>
 </ModMetaData>

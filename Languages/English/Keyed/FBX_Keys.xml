@@ -9,11 +9,14 @@
   <FBX_Settings_GlobalClusterCount>Submunition count multiplier (all cluster warheads): {0}x</FBX_Settings_GlobalClusterCount>
   <FBX_Settings_GlobalIgnoreWalls>Force all explosions to ignore walls</FBX_Settings_GlobalIgnoreWalls>
   <FBX_Settings_FullMapStripThickRoof>Strategic nuclear warhead also removes thick rock roofs</FBX_Settings_FullMapStripThickRoof>
-  <FBX_Settings_MissileStrikeMusic>Play music during missile strike events</FBX_Settings_MissileStrikeMusic>
+  <FBX_Settings_MissileStrikeMusic>Play music during incoming missile alerts (loops until no missile is incoming)</FBX_Settings_MissileStrikeMusic>
+  <FBX_Settings_DisableEnemyRoofCollapseAlerts>Disable roof-collapse and area-revealed notifications in non-player colonies</FBX_Settings_DisableEnemyRoofCollapseAlerts>
 
-  <FBX_Settings_GasHeader>Chemical gas and anthrax settings</FBX_Settings_GasHeader>
+  <FBX_Settings_GasHeader>Chemical gas, white phosphorus and anthrax settings</FBX_Settings_GasHeader>
   <FBX_Settings_GasDuration>Gas / WP smoke / aerosol duration multiplier: {0}x</FBX_Settings_GasDuration>
   <FBX_Settings_GasLethality>Chemical gas poisoning rate multiplier: {0}x</FBX_Settings_GasLethality>
+  <FBX_Settings_WP_BuildingDamage>White phosphorus building damage multiplier: {0}x</FBX_Settings_WP_BuildingDamage>
+  <FBX_Settings_AnthraxContamination>Enable anthrax contamination (items, corpses and contact spread)</FBX_Settings_AnthraxContamination>
 
   <FBX_Settings_WarheadFoldout>{0} Per-warhead settings ({1} warheads)</FBX_Settings_WarheadFoldout>
   <FBX_Settings_AllIgnoreOn>Enable ignore walls for all</FBX_Settings_AllIgnoreOn>
@@ -31,8 +34,14 @@
   <FBX_Anthrax_Stage_Onset>Onset</FBX_Anthrax_Stage_Onset>
   <FBX_Anthrax_Stage_Septic>Septicemia</FBX_Anthrax_Stage_Septic>
   <FBX_Anthrax_Stage_Failure>Late-stage infection</FBX_Anthrax_Stage_Failure>
-  <FBX_Anthrax_ContaminatedTag>Anthrax contamination</FBX_Anthrax_ContaminatedTag>
+  <FBX_Anthrax_ContaminatedTag>Contaminated by anthrax</FBX_Anthrax_ContaminatedTag>
   <FBX_Anthrax_Contact>{0} handled an anthrax-contaminated item ({1}) and may have been exposed.</FBX_Anthrax_Contact>
   <FBX_Anthrax_UnknownSource>unknown source</FBX_Anthrax_UnknownSource>
+  <FBX_Anthrax_TipProgress>Disease progress: {0}%</FBX_Anthrax_TipProgress>
+  <FBX_Anthrax_TipImmune>Immunity: acquired</FBX_Anthrax_TipImmune>
+  <FBX_Anthrax_TipImmunityDays>Immunity: {0}% (about {1} days until immune)</FBX_Anthrax_TipImmunityDays>
+  <FBX_Anthrax_TipImmunity>Immunity: {0}%</FBX_Anthrax_TipImmunity>
+  <FBX_Anthrax_TipDeathDays>Estimated time to organ failure: about {0} days</FBX_Anthrax_TipDeathDays>
+  <FBX_Anthrax_TipNotProgressing>Condition is stable or recovering</FBX_Anthrax_TipNotProgressing>
 
 </LanguageData>

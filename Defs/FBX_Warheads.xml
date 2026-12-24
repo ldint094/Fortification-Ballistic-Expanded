@@ -93,7 +93,7 @@
   <HediffDef>
     <defName>FBX_Hediff_MilitaryGas</defName>
     <label>毒气中毒</label>
-    <description>吸入军用烈性毒气后的急性中毒表现。</description>
+    <description>吸入军用烈性毒气后的急性中毒表现。未治疗时约 3 游戏小时内进展为危重，少数病例可继续恶化并死亡。</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.72, 0.88, 0.25)</defaultLabelColor>
     <lethalSeverity>1.0</lethalSeverity>
@@ -103,10 +103,15 @@
     <comps>
       <li Class="HediffCompProperties_TendDuration">
         <baseTendDurationHours>8</baseTendDurationHours>
-        <severityPerDayTended>-0.8</severityPerDayTended>
+        <severityPerDayTended>-1.5</severityPerDayTended>
       </li>
-      <li Class="HediffCompProperties_SeverityPerDay">
-        <severityPerDay>-0.08</severityPerDay>
+      <li Class="FBExpanded.HediffCompProperties_ChemGas">
+        <initialSeverity>0.12</initialSeverity>
+        <severeSeverity>0.72</severeSeverity>
+        <onsetTicks>7500</onsetTicks>
+        <fatalChance>0.10</fatalChance>
+        <fatalExtraTicks>12500</fatalExtraTicks>
+        <recoveryPerDay>0.35</recoveryPerDay>
       </li>
     </comps>
     <stages>
@@ -153,19 +158,22 @@
     <hediffClass>FBExpanded.Hediff_Anthrax</hediffClass>
     <defaultLabelColor>(0.72, 0.55, 0.45)</defaultLabelColor>
     <lethalSeverity>1.0</lethalSeverity>
+    <alwaysShowSeverity>true</alwaysShowSeverity>
     <initialSeverity>0.05</initialSeverity>
     <makesSickThought>true</makesSickThought>
     <tendable>true</tendable>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay">
-        <severityPerDay>0.50</severityPerDay>
-      </li>
       <li Class="HediffCompProperties_TendDuration">
         <baseTendDurationHours>10</baseTendDurationHours>
-        <severityPerDayTended>-0.12</severityPerDayTended>
+        <severityPerDayTended>-0.80</severityPerDayTended>
+      </li>
+      <li Class="HediffCompProperties_Immunizable">
+        <severityPerDayNotImmune>0.50</severityPerDayNotImmune>
+        <immunityPerDaySick>0.30</immunityPerDaySick>
+        <severityPerDayImmune>-0.80</severityPerDayImmune>
+        <immunityPerDayNotSick>-0.02</immunityPerDayNotSick>
       </li>
       <li Class="FBExpanded.HediffCompProperties_Anthrax">
-        <onsetSeverity>0.25</onsetSeverity>
         <organDamageStartSeverity>0.35</organDamageStartSeverity>
         <organDamageIntervalTicks>6000</organDamageIntervalTicks>
         <organDamageMin>1.0</organDamageMin>
@@ -216,9 +224,17 @@
     <description>一种原因不明的轻度不适，尚未明确病因。</description>
     <hediffClass>FBExpanded.Hediff_AnthraxIncubation</hediffClass>
     <defaultLabelColor>(0.78, 0.78, 0.72)</defaultLabelColor>
-    <initialSeverity>0.20</initialSeverity>
+    <initialSeverity>0.05</initialSeverity>
     <everCurableByItem>false</everCurableByItem>
     <tendable>false</tendable>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>0.50</severityPerDay>
+      </li>
+      <li Class="FBExpanded.HediffCompProperties_AnthraxIncubation">
+        <onsetSeverity>0.25</onsetSeverity>
+      </li>
+    </comps>
     <stages>
       <li>
         <minSeverity>0.01</minSeverity>
@@ -316,6 +332,18 @@
   </ThingDef>
 
   <ThingDef>
+    <defName>FBX_DeconTrigger</defName>
+    <label>消毒</label>
+    <thingClass>Thing</thingClass>
+    <category>Ethereal</category>
+    <tickerType>Never</tickerType>
+    <altitudeLayer>Gas</altitudeLayer>
+    <useHitPoints>false</useHitPoints>
+    <selectable>false</selectable>
+    <drawerType>None</drawerType>
+  </ThingDef>
+
+  <ThingDef>
     <defName>FBX_NukeWeatherTrigger</defName>
     <label>核爆</label>
     <thingClass>FBExpanded.Thing_FullMapNukeEffect</thingClass>
@@ -345,7 +373,7 @@
     <designWord>HeavyHE</designWord>
     <description>高爆杀伤战斗部。以冲击波与破片杀伤暴露人员、轻型工事和集结目标。</description>
     <category>Warhead</category>
-    <compatibleBodies><li>DMSE_MissileBody_LegacyBallistic</li></compatibleBodies>
+    <compatibleBodies />
     <explosionRadiusOffset>5</explosionRadiusOffset>
     <damageAmountOffset>260</damageAmountOffset>
     <damageDefOverride>Bomb</damageDefOverride>
@@ -378,7 +406,7 @@
     <designWord>HeavyEMP</designWord>
     <description>电磁脉冲战斗部。起爆后产生强电磁脉冲，瘫痪电子设备与机械单位。</description>
     <category>Warhead</category>
-    <compatibleBodies><li>DMSE_MissileBody_LegacyBallistic</li></compatibleBodies>
+    <compatibleBodies />
     <explosionRadiusOffset>6</explosionRadiusOffset>
     <damageAmountOffset>-120</damageAmountOffset>
     <damageDefOverride>EMP</damageDefOverride>
@@ -407,7 +435,7 @@
     <designWord>Thermo-L</designWord>
     <description>温压战斗部。二次起爆形成高温超压云团，适于杀伤掩体、洞穴和建筑物内目标。</description>
     <category>Warhead</category>
-    <compatibleBodies><li>DMSE_MissileBody_LegacyBallistic</li></compatibleBodies>
+    <compatibleBodies />
     <explosionRadiusOffset>2.5</explosionRadiusOffset>
     <damageAmountOffset>90</damageAmountOffset>
     <damageDefOverride>Bomb</damageDefOverride>
@@ -446,7 +474,7 @@
     <designWord>Thermo-H</designWord>
     <description>重型温压战斗部。大装药云爆，覆盖范围广，兼具持续燃烧效应。</description>
     <category>Warhead</category>
-    <compatibleBodies><li>DMSE_MissileBody_LegacyBallistic</li></compatibleBodies>
+    <compatibleBodies />
     <explosionRadiusOffset>6</explosionRadiusOffset>
     <damageAmountOffset>220</damageAmountOffset>
     <damageDefOverride>Bomb</damageDefOverride>
@@ -490,7 +518,7 @@
     <designWord>DeepBunker</designWord>
     <description>侵彻战斗部。高密度侵彻体穿透厚岩顶与加固工事后起爆。</description>
     <category>Warhead</category>
-    <compatibleBodies><li>DMSE_MissileBody_LegacyBallistic</li></compatibleBodies>
+    <compatibleBodies />
     <explosionRadiusOffset>1</explosionRadiusOffset>
     <damageAmountOffset>180</damageAmountOffset>
     <damageDefOverride>Bomb</damageDefOverride>
@@ -507,7 +535,7 @@
     <designWord>TacNuke</designWord>
     <description>战术核战斗部。低当量核装药，摧毁杀伤半径内工事与人员，并造成核落尘与电磁脉冲。</description>
     <category>Warhead</category>
-    <compatibleBodies><li>DMSE_MissileBody_LegacyBallistic</li></compatibleBodies>
+    <compatibleBodies />
     <explosionRadiusOffset>8</explosionRadiusOffset>
     <damageAmountOffset>450</damageAmountOffset>
     <damageDefOverride>BombSuper</damageDefOverride>
@@ -558,7 +586,7 @@
     <designWord>StrategicNuke</designWord>
     <description>战略核战斗部。大当量核装药，起爆后冲击波覆盖整张地图，并引发核落尘、核冬天与电磁脉冲。</description>
     <category>Warhead</category>
-    <compatibleBodies><li>DMSE_MissileBody_LegacyBallistic</li></compatibleBodies>
+    <compatibleBodies />
     <explosionRadiusOffset>16</explosionRadiusOffset>
     <damageAmountOffset>950</damageAmountOffset>
     <damageDefOverride>BombSuper</damageDefOverride>
@@ -593,7 +621,7 @@
     <designWord>WP-Chem</designWord>
     <description>白磷燃烧战斗部。抛撒白磷燃烧子弹药，附着体表与可燃物持续燃烧；烟雾具有吸入毒性。</description>
     <category>Warhead</category>
-    <compatibleBodies><li>DMSE_MissileBody_LegacyBallistic</li></compatibleBodies>
+    <compatibleBodies />
     <warheadEffect Class="Fortified.WarheadEffect_ClusterBomblets">
       <projectile>FBX_Bullet_WP_Bomblet</projectile>
       <clusterBurstCount>48</clusterBurstCount>
@@ -612,7 +640,7 @@
     <designWord>ChemGas</designWord>
     <description>化学战斗部。释放军用烈性毒气云团。</description>
     <category>Warhead</category>
-    <compatibleBodies><li>DMSE_MissileBody_LegacyBallistic</li></compatibleBodies>
+    <compatibleBodies />
     <explosionRadiusOffset>0</explosionRadiusOffset>
     <damageAmountOffset>-100</damageAmountOffset>
     <damageDefOverride>Smoke</damageDefOverride>
@@ -640,7 +668,7 @@
     <designWord>BioVirus</designWord>
     <description>生物战斗部。播撒炭疽芽孢气溶胶，感染后经潜伏期发病并导致多器官进行性损伤，常在感染末期因器官衰竭死亡；污染物可经接触传播。</description>
     <category>Warhead</category>
-    <compatibleBodies><li>DMSE_MissileBody_LegacyBallistic</li></compatibleBodies>
+    <compatibleBodies />
     <explosionRadiusOffset>0</explosionRadiusOffset>
     <damageAmountOffset>-110</damageAmountOffset>
     <damageDefOverride>Smoke</damageDefOverride>
@@ -659,6 +687,34 @@
       </stages>
     </warheadEffect>
     <costList><Steel>45</Steel><MedicineUltratech>20</MedicineUltratech><ComponentIndustrial>5</ComponentIndustrial><ComponentSpacer>1</ComponentSpacer></costList>
+    <researchPrerequisites><li>Fabrication</li></researchPrerequisites>
+  </Fortified.MissilePartDef>
+
+  <Fortified.MissilePartDef>
+    <defName>FBX_Warhead_Decon</defName>
+    <label>消毒弹头</label>
+    <designWord>Decon</designWord>
+    <description>洗消战斗部。在命中区域清除炭疽污染标签，并消除死者尸体上的炭疽与其他疾病症状；不消除活人症状。</description>
+    <category>Warhead</category>
+    <compatibleBodies />
+    <explosionRadiusOffset>0</explosionRadiusOffset>
+    <damageAmountOffset>-110</damageAmountOffset>
+    <damageDefOverride>Smoke</damageDefOverride>
+    <warheadEffect Class="Fortified.WarheadEffect_StagedDetonation">
+      <referenceCapacity>0</referenceCapacity>
+      <stages>
+        <li>
+          <countdown>0</countdown>
+          <radius>18.9</radius>
+          <damamgeDef>Smoke</damamgeDef>
+          <amount>6</amount>
+          <postExplosionSpawnThingDef>FBX_DeconTrigger</postExplosionSpawnThingDef>
+          <postExplosionSpawnChance>1</postExplosionSpawnChance>
+          <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+        </li>
+      </stages>
+    </warheadEffect>
+    <costList><Steel>45</Steel><MedicineUltratech>5</MedicineUltratech><ComponentIndustrial>5</ComponentIndustrial><ComponentSpacer>1</ComponentSpacer></costList>
     <researchPrerequisites><li>Fabrication</li></researchPrerequisites>
   </Fortified.MissilePartDef>
 

@@ -6,6 +6,7 @@
   <FBX_WP_SmokeCloud.label>white phosphorus smoke</FBX_WP_SmokeCloud.label>
   <FBX_ChemGasCloud.label>chemical gas cloud</FBX_ChemGasCloud.label>
   <FBX_BioAerosolCloud.label>anthrax aerosol</FBX_BioAerosolCloud.label>
+  <FBX_DeconTrigger.label>decontamination</FBX_DeconTrigger.label>
   <FBX_NukeWeatherTrigger.label>nuclear detonation</FBX_NukeWeatherTrigger.label>
   <FBX_NukeTacticalTrigger.label>nuclear detonation</FBX_NukeTacticalTrigger.label>
 

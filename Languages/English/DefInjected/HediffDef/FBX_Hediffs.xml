@@ -6,7 +6,7 @@
   <FBX_Hediff_WP_Poisoning.label>white phosphorus smoke poisoning</FBX_Hediff_WP_Poisoning.label>
   <FBX_Hediff_WP_Poisoning.description>Respiratory irritation and poisoning caused by inhaling white phosphorus combustion smoke.</FBX_Hediff_WP_Poisoning.description>
   <FBX_Hediff_MilitaryGas.label>chemical gas poisoning</FBX_Hediff_MilitaryGas.label>
-  <FBX_Hediff_MilitaryGas.description>A military-grade highly toxic gas.</FBX_Hediff_MilitaryGas.description>
+  <FBX_Hediff_MilitaryGas.description>Acute poisoning from inhaling a military-grade highly toxic gas. Without treatment, it progresses to a critical stage in about 3 in-game hours; a small proportion of cases worsen and may die, while the rest gradually recover.</FBX_Hediff_MilitaryGas.description>
 
   <FBX_Hediff_Anthrax.label>anthrax</FBX_Hediff_Anthrax.label>
   <FBX_Hediff_Anthrax.description>Infection with Bacillus anthracis. The incubation period is silent; after onset, toxemia develops and causes progressive multi-organ damage. Death usually results from organ failure in late-stage infection.</FBX_Hediff_Anthrax.description>
